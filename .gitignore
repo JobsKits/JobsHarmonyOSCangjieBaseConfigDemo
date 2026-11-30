@@ -1,0 +1,16 @@
+.idea/
+.hvigor/
+**/build/
+build/
+**/oh_modules/
+node_modules/
+local.properties
+*.iml
+*.hap
+*.app
+*.har
+*.p12
+*.cer
+*.p7b
+**/BuildProfile.ets
+**/target/

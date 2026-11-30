@@ -1,0 +1,6 @@
+[package]
+cjc-version = "1.0.0"
+name = "jobsdemocore"
+description = "Local Demo catalog, countdown and text operations"
+version = "1.0.0"
+output-type = "static"
