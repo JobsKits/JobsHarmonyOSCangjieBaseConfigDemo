@@ -14,11 +14,14 @@
 
 ```bash
 export JOBS_HARMONY_CLT_HOME=/path/to/command-line-tools
-export DEVECO_CANGJIE_PATH=/path/to/deveco-cangjie-sdk
 zsh Tools/build.zsh
 ```
 
-命令行需要完整 DevEco SDK 和 `@ohos/cangjie-build-support`。安装位置与默认目录不同时，可用 `CANGJIE_BUILD_SUPPORT_PATH` 指定插件目录。设备调试由 DevEco Studio 配置与目标设备相匹配的签名。
+MacOS 的「从终端运行项目」使用同一构建入口。脚本优先复用 `DEVECO_CANGJIE_PATH` 指定的 SDK 和 `CANGJIE_BUILD_SUPPORT_PATH` 指定的插件。默认检查 `~/.cangjie-sdk` 及其版本目录，再检查用户缓存 `~/Library/Caches/JobsSoftwareEnvironments/HarmonyOS/Cangjie/api24-<arch>`。
+
+缺少 `@ohos/cangjie-build-support` 时，脚本用与 HarmonyOS 6.1.1（API 24）和 MacOS 宿主架构配套的仓颉 SDK ZIP 自动补齐工具链。在线来源用 `CANGJIE_SDK_ARCHIVE_URL` 指定 SDL 镜像中的归档地址。本地来源用 `CANGJIE_SDK_ARCHIVE` 指定获授权的 SDK ZIP，或包含对应 SDK ZIP 的 DevEco 仓颉插件包。两种方式均通过 `CANGJIE_SDK_SHA256` 提供从可信渠道核实的原始归档摘要。摘要、宿主架构和 SDK 内容通过预检后，脚本安装到用户缓存，同一次调用继续构建。 [**SDL** 镜像目录](https://libsdl.org/harmonyos-devtools/)
+
+未提供归档时，脚本查询 SDL 镜像目录并报告缺少的制品或校验信息。当前镜像只列出常规命令行工具，仓颉 SDK 和插件仍需要配套的获授权归档。设备调试由 DevEco Studio 配置与目标设备相匹配的签名。 [华为仓颉插件获取与配套版本说明](https://developer.huawei.com/consumer/cn/forum/topic/0201221222503885537?fid=0104164651529951067)
 
 `ohpm install` 执行 `hooks.postInstall`，验证本地 CJPM 包、目录、文案资源和仓颉目录数据的一致性。更新随包目录后运行 `node Tools/postinstall.mjs --write-catalog`，重新生成对应 `.cj` 文件。日常构建只读取并校验它。
 
@@ -32,8 +35,24 @@ zsh Tools/build.zsh
 | [本地 jobsadvancedmessages 包](./JobsByHarmonyPackages/jobsadvancedmessages/cjpm.toml) | 消息数据链式配置及 ArkUI 列表／网格组件 |
 | [构建入口](./Tools/build.zsh) | 安装后钩子、仓颉构建插件和 Hvigor |
 
-可在本地包目录执行 `cjpm test` 验证语言逻辑。父仓 [**GitHub Actions**](https://docs.github.com/actions) 自动检查仓颉源数据，HAP 构建由配有授权工具链的 MacOS ARM64 runner 在 `main` 上手动触发。当前环境已通过本地包测试和安装钩子，HAP 仍缺少仓颉插件，设备运行待验。 [Workflow](../.github/workflows/harmony-native-demo-build.yml)
+可在本地包目录执行 `cjpm test` 验证语言逻辑。本仓 [**GitHub Actions**](https://docs.github.com/actions) 自动检查源数据。选择 `main` 手动启动并勾选 `cangjie_hap` 时，在具有授权 SDK 的 MacOS ARM64 runner 构建 HAP。 [本仓 Workflow](./.github/workflows/native-harmonyos-build.yml)
 
 交互、持久化、平台差异和验证状态见 [App 骨架资产盘点](<./项目相关报告/HarmonyOS App 骨架资产盘点.md>)及 [Demo 逐路由对照](<./项目相关报告/HarmonyOS 路由对照表.md>)。
+
+## 三、<span id="websocket-chat">WebSocket 局域网联调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在 Mac 打开 [WebSocket 终端工具](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/tools/%E3%80%90MacOS%E3%80%91websocket_chat.command)，找到本轮显示的 `ws://IPv4:端口`。在 App 中搜索「WebSocket」，打开「WebSocket 双向通信」。地址初始为 `ws://192.168.1.15:8765`，实际地址不同时直接修改。点击「连接」后即可与电脑终端双向发送文本，点击「断开」结束本轮。
+
+仓颉页面内的聊天界面使用随包 ArkWeb 资源。通过鸿蒙真机或模拟器联调时，填写目标设备可访问的 Mac 地址。 [聊天资源](./entry/src/main/resources/rawfile/websocket-chat.html) [App 实现](./entry/src/main/cangjie/lan_chat_page.cj)
+
+## 四、<span id="automated-inspection">自动巡检</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在支持仓颉的 DevEco Studio 启动模拟器，或连接已开启设备调试的真机。用已授权仓颉工具链构建并安装目标签名的调试 HAP，随后确认 `hdc list targets` 能列出设备。
+
+在工程根运行下面的命令。只有一个在线目标时可直接选择，多个目标通过 `--device` 指定。运行时确认后启动本工程 App，检查可见界面并保存步骤、截图与结果 JSON。 [巡检脚本与参数](./Tools/inspect_app.py/README.md)
+
+```bash
+python3 Tools/inspect_app.py/inspect_app.py
+```
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

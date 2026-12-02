@@ -30,7 +30,7 @@ assert.equal(catalog.flatMap(group => group.children).length, 143);
 visit(catalog);
 assert.equal(ids.size - catalog.length, 168);
 assert(localizations.some(({ language, values }) => language === 'en' && values.length > 0));
-for (const resource of ['jobs_logo.png', 'jobs_splash.jpg']) {
+for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'websocket-chat.html']) {
   assert((await stat(new URL(raw + resource, root))).size > 0, resource);
 }
 

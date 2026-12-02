@@ -1,0 +1,86 @@
+name: Native HarmonyOS Cangjie Demo build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      cangjie_hap:
+        description: Build the Cangjie HAP on the runner with the authorized DevEco Cangjie SDK
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cangjie-source:
+    name: HarmonyOS Cangjie source inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Verify the local Cangjie dependency and catalog
+        run: node Tools/postinstall.mjs
+
+  cangjie-hap:
+    name: HarmonyOS Cangjie unsigned HAP
+    needs: cangjie-source
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.cangjie_hap
+    runs-on: [self-hosted, macOS, ARM64, harmonyos-cangjie]
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Run the postInstall hook and compile the Cangjie HAP
+        run: |
+          mkdir -p "$RUNNER_TEMP/harmony-cangjie-logs"
+          zsh Tools/build.zsh 2>&1 | tee "$RUNNER_TEMP/harmony-cangjie-logs/build.log"
+      - name: Verify the Cangjie bundle and entry library
+        run: |
+          hap=entry/build/default/outputs/default/entry-default-unsigned.hap
+          native_library=libs/arm64-v8a/libohos_app_cangjie_entry.so
+          unzip -tq "$hap"
+          unzip -Z1 "$hap" > "$RUNNER_TEMP/harmony-cangjie-logs/hap-entries.txt"
+          grep -Fx "$native_library" "$RUNNER_TEMP/harmony-cangjie-logs/hap-entries.txt"
+          unzip -p "$hap" "$native_library" | python3 -c 'import sys; header = sys.stdin.buffer.read(); assert header.startswith(b"\x7fELF\x02\x01") and int.from_bytes(header[18:20], "little") == 183'
+          unzip -p "$hap" module.json | python3 -c 'import json, sys; assert json.load(sys.stdin)["app"]["bundleName"] == "com.jobs.harmonyos.cangjie"'
+          unzip -p "$hap" resources/rawfile/catalog.json | cmp - entry/src/main/resources/rawfile/catalog.json
+          unzip -p "$hap" resources/rawfile/websocket-chat.html | cmp - entry/src/main/resources/rawfile/websocket-chat.html
+      - name: Upload the Cangjie HAP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-native-harmonyos-cangjie-unsigned-hap
+          path: entry/build/default/outputs/default/entry-default-unsigned.hap
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload Cangjie build evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-native-harmonyos-cangjie-logs
+          path: ${{ runner.temp }}/harmony-cangjie-logs/
+          if-no-files-found: ignore
+          retention-days: 7

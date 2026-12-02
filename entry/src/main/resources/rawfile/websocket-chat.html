@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src ws: wss:">
+<title>WebSocket 双向通信</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px system-ui, sans-serif; margin: 0; padding: 12px; }
+  p, label, #status { margin: 0 0 10px; }
+  input, button { font: inherit; min-height: 44px; box-sizing: border-box; }
+  input { display: block; width: 100%; margin: 4px 0 14px; padding: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  button { padding: 4px 16px; }
+  #messages { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <p>同一局域网内，填写电脑终端显示的地址再连接。</p>
+  <label for="address">WebSocket 地址</label>
+  <input id="address" type="url" value="ws://192.168.1.15:8765" maxlength="1024" autocomplete="off">
+  <label for="draft">输入待发送消息</label>
+  <input id="draft" maxlength="1800" autocomplete="off">
+  <div class="actions">
+    <button id="connect" type="button">连接</button>
+    <button id="send" type="button" disabled>发送</button>
+    <button id="disconnect" type="button" disabled>断开</button>
+  </div>
+  <p id="status" role="status">等待连接</p>
+  <ol id="messages" role="log" aria-label="消息记录"></ol>
+</main>
+<script>
+  const address = document.getElementById('address');
+  const draft = document.getElementById('draft');
+  const connect = document.getElementById('connect');
+  const send = document.getElementById('send');
+  const disconnect = document.getElementById('disconnect');
+  const status = document.getElementById('status');
+  const messages = document.getElementById('messages');
+  let socket;
+  let timeout;
+
+  function setStatus(value) {
+    status.textContent = value;
+    address.disabled = connect.disabled = Boolean(socket);
+    disconnect.disabled = !socket;
+    send.disabled = socket?.readyState !== WebSocket.OPEN;
+  }
+
+  function close(value = '已断开') {
+    const current = socket;
+    socket = undefined;
+    clearTimeout(timeout);
+    if (current && current.readyState < WebSocket.CLOSING) current.close();
+    setStatus(value);
+  }
+
+  function append(direction, text) {
+    const row = document.createElement('li');
+    row.textContent = `${direction} · ${text.slice(0, 1800)}`;
+    messages.append(row);
+    if (messages.childElementCount > 30) messages.firstElementChild.remove();
+  }
+
+  function targetAddress() {
+    const raw = address.value.trim();
+    const target = new URL(raw);
+    if (target.username || target.password || target.hash) throw new Error();
+    if (target.protocol === 'wss:') return target.href;
+    const match = /^ws:\/\/([0-9]{1,3}(?:\.[0-9]{1,3}){3})(?::[0-9]{1,5})?(?:[/?][^#\s]*)?$/.exec(raw);
+    if (!match || match[1] !== target.hostname) throw new Error();
+    const [first, second] = target.hostname.split('.').map(Number);
+    if (first === 10 || first === 127 || (first === 172 && second >= 16 && second <= 31) ||
+        (first === 192 && second === 168) || (first === 169 && second === 254)) return target.href;
+    throw new Error();
+  }
+
+  connect.addEventListener('click', () => {
+    if (socket) return;
+    let target;
+    try {
+      target = targetAddress();
+    } catch {
+      setStatus('请输入局域网 IPv4 的 ws:// 地址或有效的 wss:// 地址');
+      return;
+    }
+    try {
+      const current = new WebSocket(target);
+      socket = current;
+      setStatus('正在连接');
+      timeout = setTimeout(() => close('连接超时'), 10000);
+      current.addEventListener('open', () => {
+        if (current !== socket) return;
+        clearTimeout(timeout);
+        setStatus('已连接');
+      });
+      current.addEventListener('message', ({data}) => {
+        if (current === socket && typeof data === 'string') append('收到', data);
+      });
+      current.addEventListener('close', () => { if (current === socket) close(); });
+      current.addEventListener('error', () => { if (current === socket) close('连接失败'); });
+    } catch {
+      close('连接失败');
+    }
+  });
+
+  send.addEventListener('click', () => {
+    const message = draft.value;
+    if (!message.trim() || socket?.readyState !== WebSocket.OPEN) return;
+    try {
+      socket.send(message);
+      append('发送', message);
+      draft.value = '';
+    } catch {
+      close('发送失败');
+    }
+  });
+  disconnect.addEventListener('click', () => close());
+  window.closeJobsSocket = () => close();
+  window.addEventListener('pagehide', window.closeJobsSocket);
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 package ohos_app_cangjie_entry
 
 import kit.AbilityKit.UIAbility
-import kit.ArkUI.WindowStage
+import kit.ArkUI.{ColorMode, Environment, WindowStage}
 
 class MainAbility <: UIAbility {
     public init() {
@@ -10,6 +10,7 @@ class MainAbility <: UIAbility {
     }
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
+        Environment.envProp<ColorMode>("colorMode", ColorMode.Light)
         windowStage.loadContent("EntryView")
     }
 }
