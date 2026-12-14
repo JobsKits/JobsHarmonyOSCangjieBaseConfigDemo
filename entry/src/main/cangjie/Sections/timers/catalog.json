@@ -1,0 +1,134 @@
+{
+  "id": "timers",
+  "title": "JobsSwiftTimer系列衍生产品",
+  "children": [
+    {
+      "id": "JobsWorkerDemoVC",
+      "title": "🐯 节流防抖",
+      "subtitle": "JobsWorkerDemoVC",
+      "swiftType": "JobsWorkerDemoVC",
+      "icon": "tortoise",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@节流防抖/JobsWorkerDemoVC.swift"
+    },
+    {
+      "id": "TaskCenterComponentDemoVC",
+      "title": "🧠 任务中枢@TaskCenter",
+      "subtitle": "TaskCenterComponentDemoVC",
+      "swiftType": "TaskCenterComponentDemoVC",
+      "icon": "checklist",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@任务中枢/TaskCenterComponentDemoVC.swift"
+    },
+    {
+      "id": "TimerDemoVC",
+      "title": "⏰ JobsSwiftTimer",
+      "subtitle": "TimerDemoVC",
+      "swiftType": "TimerDemoVC",
+      "icon": "timer",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@时间.swift"
+    },
+    {
+      "id": "JobsTimerMgrDemoVC",
+      "title": "🛠️ Jobs时间管理大师",
+      "subtitle": "JobsTimerMgrDemoVC",
+      "swiftType": "JobsTimerMgrDemoVC",
+      "icon": "stopwatch",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift"
+    },
+    {
+      "id": "JobsMultiTimerTableDemoVC",
+      "title": "🎲 时时彩@单页面管理多个Timer",
+      "subtitle": "JobsMultiTimerTableDemoVC",
+      "swiftType": "JobsMultiTimerTableDemoVC",
+      "icon": "list.number",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@时时彩/Demo@时时彩.swift"
+    },
+    {
+      "id": "JobsImageRotationDemoVC",
+      "title": "动态时钟图标｜顺/逆时针",
+      "subtitle": "JobsImageRotationDemoVC",
+      "swiftType": "JobsImageRotationDemoVC",
+      "icon": "clock.arrow.circlepath",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@JobsImageRotation/JobsImageRotationDemoVC.swift"
+    },
+    {
+      "id": "AnimatedButtonNumberDemoVC",
+      "title": "🏷️ 动效数字按钮",
+      "subtitle": "AnimatedButtonNumberDemoVC",
+      "swiftType": "AnimatedButtonNumberDemoVC",
+      "icon": "capsule",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@动效数字按钮/Demo@动效数字（按钮标题）.swift"
+    },
+    {
+      "id": "JobsMarqueeDemoVC",
+      "title": "🐎 跑马灯 / 🛞 轮播图",
+      "subtitle": "JobsMarqueeDemoVC",
+      "swiftType": "JobsMarqueeDemoVC",
+      "icon": "text.line.first.and.arrowtriangle.forward",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@跑马灯轮播图.swift"
+    },
+    {
+      "id": "JobsAvatarHistoryDemoVC",
+      "title": "下拉头像历史",
+      "subtitle": "JobsAvatarHistoryDemoVC",
+      "swiftType": "JobsAvatarHistoryDemoVC",
+      "icon": "person.crop.circle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@下拉头像历史/JobsAvatarHistoryDemoVC/JobsAvatarHistoryDemoVC.swift"
+    },
+    {
+      "id": "JobsCountdownDemoVC",
+      "title": "💥 倒计时按钮",
+      "subtitle": "JobsCountdownDemoVC",
+      "swiftType": "JobsCountdownDemoVC",
+      "icon": "hourglass",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@倒计时.swift"
+    },
+    {
+      "id": "ClockDemoVC",
+      "title": "时钟",
+      "subtitle": "ClockDemoVC",
+      "swiftType": "ClockDemoVC",
+      "icon": "clock",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@钟.swift"
+    },
+    {
+      "id": "LuckyWheelDemoVC",
+      "title": "🎲 抽奖轮盘@仿系统减速曲线",
+      "subtitle": "LuckyWheelDemoVC",
+      "swiftType": "LuckyWheelDemoVC",
+      "icon": "circle.grid.cross",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@抽奖轮盘/Demo@抽奖轮盘.swift"
+    },
+    {
+      "id": "RedPacketRainDemoVC",
+      "title": "🧧 红包雨",
+      "subtitle": "RedPacketRainDemoVC",
+      "swiftType": "RedPacketRainDemoVC",
+      "icon": "envelope.open",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@红包雨/Demo@红包雨.swift"
+    },
+    {
+      "id": "JobsCountdownLayerDemoVC",
+      "title": "💣 任意UIView.layer@导火索倒计时效果",
+      "subtitle": "JobsCountdownLayerDemoVC",
+      "swiftType": "JobsCountdownLayerDemoVC",
+      "icon": "flame",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@任意UIView.layer倒计时/Demo@任意UIView（此例是UIButton）.swift"
+    },
+    {
+      "id": "JobsSysProgressDemoVC",
+      "title": "系统进度条",
+      "subtitle": "JobsSysProgressDemoVC",
+      "swiftType": "JobsSysProgressDemoVC",
+      "icon": "gauge",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@倒计时倒计时Layer/Demo@系统进度条+倒计时JobsTimer+进度（方向）模式/JobsSysProgressDemoVC.swift"
+    },
+    {
+      "id": "JobsProgressDemoVC",
+      "title": "自定义进度条（进度值+前进方向）",
+      "subtitle": "JobsProgressDemoVC",
+      "swiftType": "JobsProgressDemoVC",
+      "icon": "chart.bar",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@倒计时倒计时Layer/Demo@自定义进度条（进度值+前进方向）/JobsProgressDemoVC.swift"
+    }
+  ]
+}

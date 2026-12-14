@@ -1,0 +1,46 @@
+{
+  "id": "micro-apps",
+  "title": "微应用与容器技术学习",
+  "children": [
+    {
+      "id": "JobsMicroApplicationDemoVC",
+      "title": "微应用 / 微程序：JS 与 Native 白名单桥接",
+      "subtitle": "JobsMicroApplicationDemoVC",
+      "swiftType": "JobsMicroApplicationDemoVC",
+      "icon": "iphone",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMicroApplicationDemoVC/JobsMicroApplicationDemoVC.swift"
+    },
+    {
+      "id": "JobsMultiSessionDemoVC",
+      "title": "应用多开：宿主内独立账号会话",
+      "subtitle": "JobsMultiSessionDemoVC",
+      "swiftType": "JobsMultiSessionDemoVC",
+      "icon": "person.2",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMultiSessionDemoVC/JobsMultiSessionDemoVC.swift"
+    },
+    {
+      "id": "JobsMPaaSDemoVC",
+      "title": "mPaaS：平台能力协议与本地适配器",
+      "subtitle": "JobsMPaaSDemoVC",
+      "swiftType": "JobsMPaaSDemoVC",
+      "icon": "square.grid.2x2",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift"
+    },
+    {
+      "id": "JobsSandboxDemoVC",
+      "title": "沙箱环境：命名空间文件与越界拒绝",
+      "subtitle": "JobsSandboxDemoVC",
+      "swiftType": "JobsSandboxDemoVC",
+      "icon": "lock.shield",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift"
+    },
+    {
+      "id": "JobsPWADemoVC",
+      "title": "PWA：原生离线包与 Service Worker",
+      "subtitle": "JobsPWADemoVC",
+      "swiftType": "JobsPWADemoVC",
+      "icon": "safari",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift"
+    }
+  ]
+}

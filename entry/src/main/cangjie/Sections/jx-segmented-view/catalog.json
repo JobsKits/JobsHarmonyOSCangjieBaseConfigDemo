@@ -1,0 +1,14 @@
+{
+  "id": "jx-segmented-view",
+  "title": "JXSegmentedView",
+  "children": [
+    {
+      "id": "CashbackRootVC",
+      "title": "首页联动",
+      "subtitle": "CashbackRootVC",
+      "swiftType": "CashbackRootVC",
+      "icon": "rectangle.split.2x1",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@首页联动/VC/Demo@首页联动.swift"
+    }
+  ]
+}

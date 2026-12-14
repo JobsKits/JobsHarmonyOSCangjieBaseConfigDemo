@@ -1,0 +1,183 @@
+{
+  "id": "utilities",
+  "title": "实用工具集",
+  "children": [
+    {
+      "id": "JobsDebugPanelDemoVC",
+      "title": "🪲 JobsDebugPanel 调试面板与环境切换",
+      "subtitle": "JobsDebugPanelDemoVC",
+      "swiftType": "JobsDebugPanelDemoVC",
+      "icon": "ladybug",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.swift",
+      "swiftAvailability": "debug"
+    },
+    {
+      "id": "LocalNotificationDemoVC",
+      "title": "📢 本地通知",
+      "subtitle": "LocalNotificationDemoVC",
+      "swiftType": "LocalNotificationDemoVC",
+      "icon": "bell",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@本地通知/LocalNotificationDemoVC.swift"
+    },
+    {
+      "id": "JobsSwiftRefresherDemoVC",
+      "title": "🧹 JobsSwiftRefresher",
+      "subtitle": "JobsSwiftRefresherDemoVC",
+      "swiftType": "JobsSwiftRefresherDemoVC",
+      "icon": "arrow.clockwise",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift"
+    },
+    {
+      "id": "KeyboardDemoVC",
+      "title": "⌨️ 键盘",
+      "subtitle": "KeyboardDemoVC",
+      "swiftType": "KeyboardDemoVC",
+      "icon": "keyboard",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@键盘.swift"
+    },
+    {
+      "id": "PhotoAlbumDemoVC",
+      "title": "📷 相机/相册/录像与照片滤镜",
+      "subtitle": "PhotoAlbumDemoVC",
+      "swiftType": "PhotoAlbumDemoVC",
+      "icon": "camera",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@相册选择/Demo@相册选择.swift"
+    },
+    {
+      "id": "JobsSaltedImageStoreDemoVC",
+      "title": "🔐 图片加盐后转字符串存取",
+      "subtitle": "JobsSaltedImageStoreDemoVC",
+      "swiftType": "JobsSaltedImageStoreDemoVC",
+      "icon": "lock.doc.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParitySaltedImageDemoVC/JobsOCParitySaltedImageDemoVC.swift"
+    },
+    {
+      "id": "JobsRandomNumberDemoVC",
+      "title": "🎲 随机数测试模块",
+      "subtitle": "JobsRandomNumberDemoVC",
+      "swiftType": "JobsRandomNumberDemoVC",
+      "icon": "die.face.5",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityRandomNumberDemoVC/JobsOCParityRandomNumberDemoVC.swift"
+    },
+    {
+      "id": "JobsSwiftCountryCodeCtrlDemoVC",
+      "title": "🌍 JobsSwiftCountryCodeCtrl",
+      "subtitle": "JobsSwiftCountryCodeCtrlDemoVC",
+      "swiftType": "JobsSwiftCountryCodeCtrlDemoVC",
+      "icon": "flag",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftCountryCodeCtrl/JobsSwiftCountryCodeCtrlDemoVC.swift"
+    },
+    {
+      "id": "JobsSwiftCalendarDemoVC",
+      "title": "📅 JobsSwiftCalendar",
+      "subtitle": "JobsSwiftCalendarDemoVC",
+      "swiftType": "JobsSwiftCalendarDemoVC",
+      "icon": "calendar.badge.plus",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftCalendar/JobsSwiftCalendarDemoVC.swift"
+    },
+    {
+      "id": "JobsSwiftExcelDemoVC",
+      "title": "📊 JobsSwiftExcel｜任意冻结列与四种文字策略",
+      "subtitle": "JobsSwiftExcelDemoVC",
+      "swiftType": "JobsSwiftExcelDemoVC",
+      "icon": "tablecells.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftExcel/JobsSwiftExcelDemoVC.swift"
+    },
+    {
+      "id": "JobsSwiftPatchDemoVC",
+      "title": "🔥 JobsSwiftPatch",
+      "subtitle": "JobsSwiftPatchDemoVC",
+      "swiftType": "JobsSwiftPatchDemoVC",
+      "icon": "wrench",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift"
+    },
+    {
+      "id": "JobsControlEventsDemoVC",
+      "title": "🕹️ ControlEvents",
+      "subtitle": "JobsControlEventsDemoVC",
+      "swiftType": "JobsControlEventsDemoVC",
+      "icon": "gamecontroller",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@控制层回调.swift"
+    },
+    {
+      "id": "JobsSwiftNumberStepperDemoVC",
+      "title": "➕ 数字步进输入",
+      "subtitle": "JobsSwiftNumberStepperDemoVC",
+      "swiftType": "JobsSwiftNumberStepperDemoVC",
+      "icon": "plusminus.circle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift"
+    },
+    {
+      "id": "JobsSwiftGraphicCaptchaDemoVC",
+      "title": "图形验证码",
+      "subtitle": "JobsSwiftGraphicCaptchaDemoVC",
+      "swiftType": "JobsSwiftGraphicCaptchaDemoVC",
+      "icon": "checkmark.shield",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftGraphicCaptcha/JobsSwiftGraphicCaptchaDemoVC.swift"
+    },
+    {
+      "id": "TabBarDemoVC",
+      "title": "🌍 JobsTabBarCtrl",
+      "subtitle": "TabBarDemoVC",
+      "swiftType": "TabBarDemoVC",
+      "icon": "rectangle.bottomthird.inset.filled",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@自定义TabBar/Demo@自定义TabBar.swift"
+    },
+    {
+      "id": "ToastDemoVC",
+      "title": "🏷️ Toast",
+      "subtitle": "ToastDemoVC",
+      "swiftType": "ToastDemoVC",
+      "icon": "text.bubble.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@弹出提示.swift"
+    },
+    {
+      "id": "UIAlertDemoVC",
+      "title": "⚠️ 系统的弹出框",
+      "subtitle": "UIAlertDemoVC",
+      "swiftType": "UIAlertDemoVC",
+      "icon": "exclamationmark.triangle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@系统弹出框.swift"
+    },
+    {
+      "id": "QRCodeDemoVC",
+      "title": "🐎 二维码/条形码",
+      "subtitle": "QRCodeDemoVC",
+      "swiftType": "QRCodeDemoVC",
+      "icon": "qrcode",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@生成二维码和条形码.swift"
+    },
+    {
+      "id": "CNIDDemoVC",
+      "title": "👮 中国大陆公民身份证号码校验",
+      "subtitle": "CNIDDemoVC",
+      "swiftType": "CNIDDemoVC",
+      "icon": "person.text.rectangle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@中国大陆居民身份证验证/Demo@中国大陆居民身份证验证.swift"
+    },
+    {
+      "id": "TraitChangeDemoVC",
+      "title": "🧧 TraitChange",
+      "subtitle": "TraitChangeDemoVC",
+      "swiftType": "TraitChangeDemoVC",
+      "icon": "circle.lefthalf.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@测试UITraitChange.swift"
+    },
+    {
+      "id": "JobsOpenDemoVC",
+      "title": "🚀 JobsOpen",
+      "subtitle": "JobsOpenDemoVC",
+      "swiftType": "JobsOpenDemoVC",
+      "icon": "arrow.up.right.square",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@打开模块.swift"
+    },
+    {
+      "id": "SnapKitAnimationDemoVC",
+      "title": "SnapKit 约束动画",
+      "subtitle": "SnapKitAnimationDemoVC",
+      "swiftType": "SnapKitAnimationDemoVC",
+      "icon": "arrow.up.and.down.and.arrow.left.and.right",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/SnapKitAnimationDemoVC.swift"
+    }
+  ]
+}

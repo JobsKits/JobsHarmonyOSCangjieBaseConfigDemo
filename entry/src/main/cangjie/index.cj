@@ -20,6 +20,8 @@ private let inboxRoute = "@ordinaryMessages"
 private let messageDetailRoute = "@messageDetail"
 private let textRoute = "JobsTextDemoVC"
 private let webSocketRoute = "JobsWebSocketDemoVC"
+private let gridRoute = "JobsMediaGridDemo"
+private let momentsRoute = "JobsMomentsGridDemo"
 
 private func makeDemoMessages(): Array<JobsMessageItem> {
     let items = ArrayList<JobsMessageItem>()
@@ -30,7 +32,6 @@ private func makeDemoMessages(): Array<JobsMessageItem> {
     }
     return items.toArray()
 }
-private let accent: UInt32 = 0x0069D9
 private let homeThemeKey = "jobs.shell.theme"
 private let homeClockKey = "jobs.shell.clock"
 private let homeSplashKey = "jobs.shell.splash"
@@ -41,6 +42,22 @@ private let homeHistoryKey = "jobs.shell.history"
 private let homeRecentKey = "jobs.shell.recent"
 private let homePinnedKey = "jobs.shell.pinned"
 private let searchFieldId = "jobs.shell.searchField"
+
+// TextClock 只保留这些非整点偏移的分钟，其他小数会被截断。
+private let clockOffsets: Array<Int64> = [
+    -720, -660, -600, -570, -540, -480, -420, -360, -300, -240, -210, -180, -120, -60,
+    0, 60, 120, 180, 210, 240, 270, 300, 330, 345, 360, 390, 420, 480, 540, 570, 600,
+    630, 660, 720, 765, 780, 840
+]
+
+private func clockOffsetLabel(minutes: Int64): String {
+    let sign = if (minutes < 0) { "−" } else { "+" }
+    let absolute = if (minutes < 0) { -minutes } else { minutes }
+    let hours = absolute / 60
+    let prefix = if (hours < 10) { "0" } else { "" }
+    let suffix = if (absolute % 60 == 0) { "00" } else { "${absolute % 60}" }
+    return "UTC${sign}${prefix}${hours}:${suffix}"
+}
 
 private func hasValue(values: Array<String>, wanted: String): Bool {
     for (value in values) {
@@ -127,6 +144,8 @@ class EntryView {
     @StorageProp["colorMode"] let systemColorMode: ColorMode = ColorMode.Light
     var clockOriginX: Float64 = 0.0
     var clockOriginY: Float64 = 0.0
+    var clockStart = MonoTime.now()
+    var clockTracking = false
     var edgeOriginX: Float64 = -1.0
     var edgeOriginY: Float64 = 0.0
     var homeScrollY: Float64 = 0.0
@@ -241,7 +260,7 @@ class EntryView {
         }
         if (this.route == settingsRoute) { return "设置" }
         if (this.route == recentRoute) { return "最近使用" }
-        if (this.route == clockRoute) { return "时钟" }
+        if (this.route == clockRoute) { return "世界时钟" }
         if (this.route == inboxRoute) { return "一般站内信消息" }
         if (this.route == messageDetailRoute) { return this.messageTitle }
         return this.catalog.item(this.route).title
@@ -360,24 +379,28 @@ class EntryView {
         return this.themeMode == 2 || (this.themeMode == 0 && this.systemColorMode == ColorMode.Dark)
     }
 
+    func palette(): ShellPalette {
+        return if (this.isDark()) { darkPalette } else { lightPalette }
+    }
+
     func pageColor(): UInt32 {
-        return if (this.isDark()) { 0x151518 } else { 0xFFFFFF }
+        return this.palette().page
     }
 
     func cardColor(): UInt32 {
-        return if (this.isDark()) { 0x28282D } else { 0xF0F0F6 }
+        return this.palette().card
     }
 
     func foreground(): UInt32 {
-        return if (this.isDark()) { 0xF4F4F8 } else { 0x151518 }
+        return this.palette().text
     }
 
     func muted(): UInt32 {
-        return if (this.isDark()) { 0xB1B1BB } else { 0x656570 }
+        return this.palette().muted
     }
 
     func separator(): UInt32 {
-        return if (this.isDark()) { 0x41414A } else { 0xD7D7DF }
+        return this.palette().separator
     }
 
     func themeName(): String {
@@ -519,16 +542,21 @@ class EntryView {
     }
 
     func handleClockDrag(event: TouchEvent): Unit {
-        if (event.changedTouches.size != 1) {
+        if (event.changedTouches.size != 1 || event.touches.size > 1 || event.eventType == TouchType.Cancel) {
+            this.clockTracking = false
+            this.clockDragged = true
             return
         }
         let finger = event.changedTouches[0]
         match (event.eventType) {
             case TouchType.Down =>
+                this.clockStart = MonoTime.now()
+                this.clockTracking = true
                 this.clockOriginX = finger.screenX - this.clockX
                 this.clockOriginY = finger.screenY - this.clockY
                 this.clockDragged = false
-            case TouchType.Move =>
+            case TouchType.Move | TouchType.Up =>
+                if (!this.clockTracking) { return }
                 let x = finger.screenX - this.clockOriginX
                 let y = finger.screenY - this.clockOriginY
                 let deltaX = x - this.clockX
@@ -537,6 +565,16 @@ class EntryView {
                     this.clockDragged = true
                     this.clockX = clampPosition(x, this.contentWidth - 112.0)
                     this.clockY = clampPosition(y, this.contentHeight - 64.0)
+                }
+                if (event.eventType == TouchType.Up) {
+                    this.clockTracking = false
+                    if (this.clockDragged) {
+                        let right = clampPosition(this.contentWidth - 112.0, this.contentWidth)
+                        this.clockX = if (this.clockX < right / 2.0) { 0.0 } else { right }
+                    } else if ((MonoTime.now() - this.clockStart).toMilliseconds() >= 450) {
+                        this.showsClock = false
+                        AppStorage.set<Bool>(homeClockKey, false)
+                    }
                 }
             case _ => ()
         }
@@ -604,6 +642,7 @@ class EntryView {
                     this.toolbarControl("打开功能菜单", "⊙", { => this.menuVisible = !this.menuVisible })
                 } else {
                     Button("‹ 返回")
+                        .width(72)
                         .height(44)
                         .fontSize(15)
                         .fontColor(this.foreground())
@@ -616,7 +655,7 @@ class EntryView {
                         .fontWeight(FontWeight.Bold)
                         .fontColor(this.foreground())
                         .maxLines(2)
-                    Row() {}.width(62)
+                    Row() {}.width(72)
                 }
             }
             .width(100.percent)
@@ -714,9 +753,8 @@ class EntryView {
             .position(x: this.clockX.vp, y: this.clockY.vp)
             .id("当前时间")
             .onTouch({ event => this.handleClockDrag(event) })
-            .bindContextMenu(builder: { => this.clockMenu() }, responseType: ResponseType.LongPress)
             .onClick({ _ =>
-                if (!this.clockDragged) {
+                if (this.showsClock && !this.clockDragged) {
                     this.openRoute(clockRoute)
                 }
             })
@@ -763,14 +801,26 @@ class EntryView {
     }
 
     @Builder
-    func clockMenu() {
-        Menu() {
-            MenuItem(startIcon: None, endIcon: None, labelInfo: None, content: "隐藏悬浮时间")
-                .onClick({ _ =>
-                    this.showsClock = false
-                    this.savePreferences()
-                })
+    func worldClockRow(minutes: Int64) {
+        Column(space: 4) {
+            Text(clockOffsetLabel(minutes)).fontSize(15).fontColor(this.muted())
+            // TextClock 的时差以西区为正，展示的 UTC 东区偏移须反号。
+            TextClock(timeZoneOffset: -Float32(minutes) / 60.0).format("yyyy-MM-dd HH:mm:ss")
+                .fontSize(20).fontColor(this.foreground())
         }
+        .width(100.percent).padding(14).backgroundColor(this.cardColor()).borderRadius(12)
+    }
+
+    @Builder
+    func worldClockPage() {
+        Column(space: 4) {
+            Text("当前时间").fontSize(16).fontColor(this.muted())
+            TextClock().format("yyyy-MM-dd HH:mm:ss").fontSize(22).fontWeight(FontWeight.Bold).fontColor(this.foreground())
+        }
+        .width(100.percent).padding(14).backgroundColor(this.cardColor()).borderRadius(12)
+        ForEach(clockOffsets, itemGeneratorFunc: { minutes: Int64, _: Int64 =>
+            this.worldClockRow(minutes)
+        }, keyGeneratorFunc: { minutes: Int64, _: Int64 => clockOffsetLabel(minutes) })
     }
 
     @Builder
@@ -1211,7 +1261,7 @@ class EntryView {
         } else if (this.route == recentRoute) {
             this.recentContent()
         } else if (this.route == clockRoute) {
-            TextClock().format("HH:mm:ss").fontSize(38).fontWeight(FontWeight.Bold).fontColor(this.foreground())
+            this.worldClockPage()
         } else if (this.route == messageRoute) {
             this.messageMenu()
         } else if (this.route == inboxRoute) {
@@ -1225,42 +1275,13 @@ class EntryView {
 
     func build() {
         Stack(alignContent: Alignment.TopStart) {
-            Column() {
-                this.navigationBar()
-                if (this.route == webSocketRoute) {
-                    Column() {
-                        LanChatPage()
-                    }
-                    .width(100.percent)
-                    .layoutWeight(1)
-                } else if (this.route == homeRoute) {
-                    Scroll(this.homeScroller) {
-                        Column(space: 15) {
-                            this.homeContent()
-                        }
-                        .width(100.percent)
-                        .padding(top: 9, right: 25, bottom: 88, left: 25)
-                    }
-                    .width(100.percent)
-                    .layoutWeight(1)
-                    .onAppear({ => this.homeScroller.scrollTo(xOffset: 0.vp, yOffset: this.homeScrollY.vp) })
-                } else {
-                    Scroll() {
-                        Column(space: if (this.route == inboxRoute) { 6.vp } else { 15.vp }) {
-                            this.routeContent()
-                        }
-                        .width(100.percent)
-                        .alignItems(HorizontalAlign.Start)
-                        .padding(15)
-                    }
-                    .width(100.percent)
-                    .layoutWeight(1)
-                }
+            if (this.route == gridRoute || this.route == momentsRoute) {
+                JobsGridLab(moments: this.route == momentsRoute, background: this.pageColor(),
+                    surface: this.cardColor(), foreground: this.foreground(), secondary: this.muted(),
+                    onBack: { => this.goBack() })
+            } else {
+                this.laboratoryPage()
             }
-            .width(100.percent)
-            .height(100.percent)
-            .backgroundColor(if (this.route == settingsRoute) { this.cardColor() } else { this.pageColor() })
-            .onTouch({ event => this.handleHomeSwipe(event) })
             if (this.route == homeRoute) {
                 this.floatingControls()
                 if (this.menuVisible) {
@@ -1287,5 +1308,45 @@ class EntryView {
                 this.clockY = clampPosition(this.clockY, this.contentHeight - 64.0)
             }
         })
+    }
+
+    @Builder
+    func laboratoryPage() {
+        Column() {
+            this.navigationBar()
+            if (this.route == webSocketRoute) {
+                Column() {
+                    LanChatPage()
+                }
+                .width(100.percent)
+                .layoutWeight(1)
+            } else if (this.route == homeRoute) {
+                Scroll(this.homeScroller) {
+                    Column(space: 15) {
+                        this.homeContent()
+                    }
+                    .width(100.percent)
+                    .padding(top: 9, right: 25, bottom: 88, left: 25)
+                }
+                .width(100.percent)
+                .layoutWeight(1)
+                .onAppear({ => this.homeScroller.scrollTo(xOffset: 0.vp, yOffset: this.homeScrollY.vp) })
+            } else {
+                Scroll() {
+                    Column(space: if (this.route == inboxRoute) { 6.vp } else { 15.vp }) {
+                        this.routeContent()
+                    }
+                    .width(100.percent)
+                    .alignItems(HorizontalAlign.Start)
+                    .padding(15)
+                }
+                .width(100.percent)
+                .layoutWeight(1)
+            }
+        }
+        .width(100.percent)
+        .height(100.percent)
+        .backgroundColor(if (this.route == settingsRoute) { this.cardColor() } else { this.pageColor() })
+        .onTouch({ event => this.handleHomeSwipe(event) })
     }
 }

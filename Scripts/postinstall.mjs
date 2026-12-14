@@ -12,8 +12,23 @@ assert.match(cjpm, /jobsadvancedmessages\]\r?\npath\s*=\s*"\.\.\/JobsByHarmonyPa
 const messages = await readFile(new URL('JobsByHarmonyPackages/jobsadvancedmessages/cjpm.toml', root), 'utf8');
 assert.match(messages, /^name\s*=\s*"jobsadvancedmessages"\s*$/m);
 
+assert.match(cjpm, /^\[dependencies\.jobsmediagrid\]\r?\npath\s*=\s*"\.\.\/JobsByHarmonyPackages\/jobsmediagrid"[ \t]*$/m);
+const grid = await readFile(new URL('JobsByHarmonyPackages/jobsmediagrid/cjpm.toml', root), 'utf8');
+assert.match(grid, /^name\s*=\s*"jobsmediagrid"\s*$/m);
+
 const raw = 'entry/src/main/resources/rawfile/';
-const catalog = await json(raw + 'catalog.json');
+const sectionRoot = 'entry/src/main/cangjie/Sections/';
+const regenerating = process.argv[2] === '--write-catalog';
+const orderedSections = await json(sectionRoot + 'order.json');
+assert(Array.isArray(orderedSections));
+assert.equal(new Set(orderedSections).size, orderedSections.length, 'Duplicate Cangjie Section ID');
+const catalog = await Promise.all(orderedSections.map(async id => {
+  assert.match(id, /^[a-z][a-z0-9-]*$/, 'Invalid Cangjie Section ID');
+  const section = await json(`${sectionRoot}${id}/catalog.json`);
+  assert.equal(section.id, id, 'Section folder name must match its catalog ID');
+  assert(Array.isArray(section.children) && section.children.length, `Empty Demo Section: ${id}`);
+  return section;
+}));
 const localizations = await json(raw + 'catalog-localizations.json');
 const ids = new Set();
 function visit(items) {
@@ -25,12 +40,12 @@ function visit(items) {
     if (item.children) visit(item.children);
   }
 }
-assert.equal(catalog.length, 18);
-assert.equal(catalog.flatMap(group => group.children).length, 143);
+assert.equal(catalog.length, 19);
+assert.equal(catalog.flatMap(group => group.children).length, 145);
 visit(catalog);
-assert.equal(ids.size - catalog.length, 168);
+assert.equal(ids.size - catalog.length, 170);
 assert(localizations.some(({ language, values }) => language === 'en' && values.length > 0));
-for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'websocket-chat.html']) {
+for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'websocket-chat.html', 'welcome_video.mp4', 'profile-video-preview.gif']) {
   assert((await stat(new URL(raw + resource, root))).size > 0, resource);
 }
 
@@ -52,7 +67,7 @@ const groups = catalog.map(({ id, title, children }) =>
   `  DemoGroup(${literal(id)}, ${literal(title)}, ${items(children, 1)})`
 );
 const source = [
-  '// Generated from resources/rawfile/catalog.json by Tools/postinstall.mjs --write-catalog.',
+  '// Generated from resources/rawfile/catalog.json by Scripts/postinstall.mjs --write-catalog.',
   'package ohos_app_cangjie_entry',
   '',
   'let demoGroups: Array<DemoGroup> = [',
@@ -61,9 +76,15 @@ const source = [
   ''
 ].join('\n');
 const generated = new URL('entry/src/main/cangjie/catalog_data.cj', root);
-if (process.argv[2] === '--write-catalog') {
+const resourceCatalog = new URL(raw + 'catalog.json', root);
+if (regenerating) {
+  const existing = await json(raw + 'catalog.json');
+  if (JSON.stringify(existing) !== JSON.stringify(catalog)) {
+    await writeFile(resourceCatalog, JSON.stringify(catalog, null, 2) + '\n');
+  }
   await writeFile(generated, source);
 } else {
-  assert.equal(await readFile(generated, 'utf8'), source, 'Regenerate catalog_data.cj with node Tools/postinstall.mjs --write-catalog');
+  assert.deepEqual(await json(raw + 'catalog.json'), catalog, 'Update the packaged catalogs with node Scripts/postinstall.mjs --write-catalog');
+  assert.equal(await readFile(generated, 'utf8'), source, 'Regenerate catalog_data.cj with node Scripts/postinstall.mjs --write-catalog');
 }
-console.log('HarmonyOS Cangjie postInstall verified its local package, 168 Demo routes, translations and resources.');
+console.log('HarmonyOS Cangjie postInstall verified its local packages, 170 Demo routes, translations and resources.');

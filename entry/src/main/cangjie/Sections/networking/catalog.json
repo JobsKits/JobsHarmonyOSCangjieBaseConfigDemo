@@ -1,0 +1,170 @@
+{
+  "id": "networking",
+  "title": "Pods集成@网络请求适用示例",
+  "children": [
+    {
+      "id": "JobsNetworkingListDemoVC",
+      "title": "🌍 JobsNetworking 公共网络接口",
+      "subtitle": "JobsNetworkingListDemoVC",
+      "swiftType": "JobsNetworkingListDemoVC",
+      "icon": "network",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingListDemoVC.swift",
+      "children": [
+        {
+          "id": "JobsNetworkingListDemoVC.requestAPI",
+          "title": "Demo@ 请求接口.swift",
+          "subtitle": "RequestAPIDemoVC",
+          "swiftType": "RequestAPIDemoVC",
+          "icon": "arrow.up.right",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@请求接口(配置请求头).swift"
+        },
+        {
+          "id": "JobsNetworkingListDemoVC.uploadFile",
+          "title": "Demo@ 上传文件.swift",
+          "subtitle": "UploadFileDemoVC",
+          "swiftType": "UploadFileDemoVC",
+          "icon": "arrow.up.doc",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@上传文件(配置请求头).swift"
+        },
+        {
+          "id": "JobsNetworkingListDemoVC.concurrentRequests",
+          "title": "Demo@ 同步并发请求.swift",
+          "subtitle": "ConcurrentRequestsDemoVC",
+          "swiftType": "ConcurrentRequestsDemoVC",
+          "icon": "arrow.triangle.branch",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@同步并发请求(配置请求头).swift"
+        },
+        {
+          "id": "JobsNetworkingListDemoVC.downloadToLocal",
+          "title": "Demo@ 下载文件到本地.swift",
+          "subtitle": "DownloadToLocalDemoVC",
+          "swiftType": "DownloadToLocalDemoVC",
+          "icon": "arrow.down.doc",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@下载文件(配置请求头).swift"
+        },
+        {
+          "id": "JobsNetworkingListDemoVC.generalRequest",
+          "title": "Demo@ 一般数据请求.swift",
+          "subtitle": "GeneralRequestDemoVC",
+          "swiftType": "GeneralRequestDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@一般数据请求(配置请求头).swift"
+        }
+      ]
+    },
+    {
+      "id": "JobsNetworkingDemoVC",
+      "title": "🌍 JobsNetworking 本地模拟数据",
+      "subtitle": "JobsNetworkingDemoVC",
+      "swiftType": "JobsNetworkingDemoVC",
+      "icon": "server.rack",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking本地模拟数据/VCs/JobsNetworkingDemoVC.swift"
+    },
+    {
+      "id": "YTKNetworkDemoVC",
+      "title": "🐒 猿题库网络请求框架@Objc",
+      "subtitle": "YTKNetworkDemoVC",
+      "swiftType": "YTKNetworkDemoVC",
+      "icon": "globe",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift",
+      "children": [
+        {
+          "id": "YTKNetworkDemoVC.GET",
+          "title": "GET",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.POST",
+          "title": "POST",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.PUT",
+          "title": "PUT",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.DELETE",
+          "title": "DELETE",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.PATCH",
+          "title": "PATCH",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.HEAD",
+          "title": "HEAD",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.OPTIONS",
+          "title": "OPTIONS",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.CONNECT",
+          "title": "CONNECT",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        },
+        {
+          "id": "YTKNetworkDemoVC.TRACE",
+          "title": "TRACE",
+          "subtitle": "YTKHTTPMethodDemoVC",
+          "swiftType": "YTKHTTPMethodDemoVC",
+          "icon": "network",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift"
+        }
+      ]
+    },
+    {
+      "id": "JobsWebSocketDemoVC",
+      "title": "↔️ WebSocket 双向通信",
+      "subtitle": "JobsWebSocketDemoVC",
+      "swiftType": "JobsWebSocketDemoVC",
+      "icon": "arrow.left.arrow.right.circle.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift"
+    },
+    {
+      "id": "MoyaDemoVC",
+      "title": "🛜 Moya网络请求框架",
+      "subtitle": "MoyaDemoVC",
+      "swiftType": "MoyaDemoVC",
+      "icon": "drop",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@Moya/Demo@Moya.swift"
+    },
+    {
+      "id": "AFDemoVC",
+      "title": "🛜 Alamofire网络请求框架",
+      "subtitle": "AFDemoVC",
+      "swiftType": "AFDemoVC",
+      "icon": "cloud",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@Alamofire/Demo@Alamofire.swift"
+    }
+  ]
+}

@@ -8,22 +8,23 @@
 
 原生 [**HarmonyOS**](https://developer.huawei.com/consumer/cn/harmonyos/) 功能实验室，使用 [**仓颉**](https://developer.huawei.com/consumer/cn/cangjie)、ArkUI 和 Stage 应用模型。应用包名为 `com.jobs.harmonyos.cangjie`。工程自带源码、资源和本地 CJPM 包，可单独复制。功能目录承接 <u>[**Swift**](https://www.swift.org/)</u> UIKit 资产盘点。
 
+首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<entry/src/main/cangjie/Sections/README.md>)。
+
 ## 一、构建和运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-在支持仓颉并已配置获授权插件的 [**DevEco Studio**](https://developer.huawei.com/consumer/cn/deveco-studio/) 中打开此目录，选择 `entry` 模块。工程声明 HarmonyOS 6.1.1（API 24）、仓颉 1.1.0 和 JDK 17。目标 ABI 包括 `arm64-v8a` 和 `x86_64`。 [华为仓颉体验版说明](https://developer.huawei.com/consumer/cn/forum/topic/0201221222503885537?fid=0104164651529951067)
+在支持仓颉并已配置获授权插件的 [**DevEco Studio**](https://developer.huawei.com/consumer/cn/deveco-studio/) 中打开此目录，选择 `entry` 模块。编译和目标 SDK 由当前 DevEco 工具链决定。最低运行系统仍为 HarmonyOS 6.1.1（API 24），CJPM 声明的最低仓颉编译器为 1.1.0。目标 ABI 包括 `arm64-v8a` 和 `x86_64`。 [华为仓颉体验版说明](https://developer.huawei.com/consumer/cn/forum/topic/0201221222503885537?fid=0104164651529951067)
 
 ```bash
-export JOBS_HARMONY_CLT_HOME=/path/to/command-line-tools
-zsh Tools/build.zsh
+zsh Scripts/build.zsh
 ```
 
-MacOS 的「从终端运行项目」使用同一构建入口。脚本优先复用 `DEVECO_CANGJIE_PATH` 指定的 SDK 和 `CANGJIE_BUILD_SUPPORT_PATH` 指定的插件。默认检查 `~/.cangjie-sdk` 及其版本目录，再检查用户缓存 `~/Library/Caches/JobsSoftwareEnvironments/HarmonyOS/Cangjie/api24-<arch>`。
+MacOS 的「从终端运行项目」使用同一构建入口。脚本按 SDK 清单的 API 和版本选择本机已安装的最新完整工具链，亦可用 `JOBS_HARMONY_CLT_HOME` 指定 DevEco Studio 或 CLT。仓颉组件按自身清单独立选版，检查当前架构的编译器、CJPM 和构建插件。可用 `DEVECO_CANGJIE_PATH` 指定 SDK、用 `CANGJIE_BUILD_SUPPORT_PATH` 指定插件。自动发现兼容 `~/.cangjie-sdk` 的版本目录和 `~/Library/Caches/JobsSoftwareEnvironments/HarmonyOS/Cangjie/` 下的旧缓存，新归档按宿主架构缓存。
 
-缺少 `@ohos/cangjie-build-support` 时，脚本用与 HarmonyOS 6.1.1（API 24）和 MacOS 宿主架构配套的仓颉 SDK ZIP 自动补齐工具链。在线来源用 `CANGJIE_SDK_ARCHIVE_URL` 指定 SDL 镜像中的归档地址。本地来源用 `CANGJIE_SDK_ARCHIVE` 指定获授权的 SDK ZIP，或包含对应 SDK ZIP 的 DevEco 仓颉插件包。两种方式均通过 `CANGJIE_SDK_SHA256` 提供从可信渠道核实的原始归档摘要。摘要、宿主架构和 SDK 内容通过预检后，脚本安装到用户缓存，同一次调用继续构建。 [**SDL** 镜像目录](https://libsdl.org/harmonyos-devtools/)
+缺少 `@ohos/cangjie-build-support` 时，提供与选定工具链和宿主架构配套的仓颉 SDK ZIP。在线来源用 `CANGJIE_SDK_ARCHIVE_URL` 指定 SDL 镜像中的归档地址。本地来源用 `CANGJIE_SDK_ARCHIVE` 指定获授权的 SDK ZIP，或包含对应 SDK ZIP 的 DevEco 仓颉插件包。两种方式均通过 `CANGJIE_SDK_SHA256` 提供从可信渠道核实的原始归档摘要。摘要、宿主架构和 SDK 内容通过预检后，脚本安装到用户缓存，同一次调用继续构建。 [**SDL** 镜像目录](https://libsdl.org/harmonyos-devtools/)
 
 未提供归档时，脚本查询 SDL 镜像目录并报告缺少的制品或校验信息。当前镜像只列出常规命令行工具，仓颉 SDK 和插件仍需要配套的获授权归档。设备调试由 DevEco Studio 配置与目标设备相匹配的签名。 [华为仓颉插件获取与配套版本说明](https://developer.huawei.com/consumer/cn/forum/topic/0201221222503885537?fid=0104164651529951067)
 
-`ohpm install` 执行 `hooks.postInstall`，验证本地 CJPM 包、目录、文案资源和仓颉目录数据的一致性。更新随包目录后运行 `node Tools/postinstall.mjs --write-catalog`，重新生成对应 `.cj` 文件。日常构建只读取并校验它。
+`ohpm install` 执行 `hooks.postInstall`，验证本地 CJPM 包、目录、文案资源和仓颉目录数据的一致性。修改 [分组目录](./entry/src/main/cangjie/Sections/README.md) 中的 `catalog.json` 后，运行 `node Scripts/postinstall.mjs --write-catalog` 同步随包目录资源和仓颉目录数据。日常构建只读取和校验。
 
 ## 二、本地模块及回归 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -33,7 +34,8 @@ MacOS 的「从终端运行项目」使用同一构建入口。脚本优先复�
 | [仓颉 UI](./entry/src/main/cangjie/index.cj) | 功能实验室、目录、搜索、功能详情 |
 | [本地 jobsdemocore 包](./JobsByHarmonyPackages/jobsdemocore/cjpm.toml) | CJPM 相对路径依赖，管理搜索、倒计时及文本统计 |
 | [本地 jobsadvancedmessages 包](./JobsByHarmonyPackages/jobsadvancedmessages/cjpm.toml) | 消息数据链式配置及 ArkUI 列表／网格组件 |
-| [构建入口](./Tools/build.zsh) | 安装后钩子、仓颉构建插件和 Hvigor |
+| [构建入口](./Scripts/build.zsh) | 安装后钩子、仓颉构建插件和 Hvigor |
+| [工程脚本](./Scripts/README.md) | 项目级 Skills 与开发工具 |
 
 可在本地包目录执行 `cjpm test` 验证语言逻辑。本仓 [**GitHub Actions**](https://docs.github.com/actions) 自动检查源数据。选择 `main` 手动启动并勾选 `cangjie_hap` 时，在具有授权 SDK 的 MacOS ARM64 runner 构建 HAP。 [本仓 Workflow](./.github/workflows/native-harmonyos-build.yml)
 
@@ -49,10 +51,14 @@ MacOS 的「从终端运行项目」使用同一构建入口。脚本优先复�
 
 在支持仓颉的 DevEco Studio 启动模拟器，或连接已开启设备调试的真机。用已授权仓颉工具链构建并安装目标签名的调试 HAP，随后确认 `hdc list targets` 能列出设备。
 
-在工程根运行下面的命令。只有一个在线目标时可直接选择，多个目标通过 `--device` 指定。运行时确认后启动本工程 App，检查可见界面并保存步骤、截图与结果 JSON。 [巡检脚本与参数](./Tools/inspect_app.py/README.md)
+在工程根运行下面的命令。只有一个在线目标时可直接选择，多个目标通过 `--device` 指定。运行时确认后启动本工程 App，检查可见界面并保存步骤、截图与结果 JSON。 [巡检脚本与参数](./Scripts/【MacOS】🧪设备巡检.command/README.md)
 
 ```bash
-python3 Tools/inspect_app.py/inspect_app.py
+./Scripts/【MacOS】🧪设备巡检.command/【MacOS】🧪设备巡检.command
 ```
+
+## 九宫格与朋友圈 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+「基础功能与导航容器 → 九宫格」默认进入编辑模式，点「完成编辑」切换为浏览。「一些常见功能模块页面 → 朋友圈」用同一组件展示静态图、动图和开屏原始视频。示例状态保留在当前页。 「相机」通过系统图库选择器打开拍摄入口，图片可双指缩放，也可通过预览工具栏放大。 [Cangjie Demo](./entry/src/main/cangjie/grid_lab.cj) · [独立模块](./JobsByHarmonyPackages/jobsmediagrid/cjpm.toml)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

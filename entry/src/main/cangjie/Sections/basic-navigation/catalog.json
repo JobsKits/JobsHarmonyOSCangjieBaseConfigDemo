@@ -1,0 +1,12 @@
+{
+  "id": "basic-navigation",
+  "title": "基础功能与导航容器",
+  "children": [
+    {
+      "id": "JobsMediaGridDemo",
+      "title": "九宫格",
+      "subtitle": "资源编辑与浏览",
+      "icon": "square.grid.3x3"
+    }
+  ]
+}

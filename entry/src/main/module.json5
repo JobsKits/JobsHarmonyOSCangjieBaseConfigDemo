@@ -7,7 +7,7 @@
     "deviceTypes": ["phone", "tablet"],
     "deliveryWithInstall": true,
     "installationFree": false,
-    "requestPermissions": [{ "name": "ohos.permission.INTERNET" }],
+    "requestPermissions": [{ "name": "ohos.permission.INTERNET" }, { "name": "ohos.permission.VIBRATE" }],
     "srcEntry": "ohos_app_cangjie_entry.MyAbilityStage",
     "abilities": [{
       "name": "EntryAbility",

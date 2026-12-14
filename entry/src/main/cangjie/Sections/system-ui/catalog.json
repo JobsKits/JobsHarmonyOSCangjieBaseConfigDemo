@@ -1,0 +1,144 @@
+{
+  "id": "system-ui",
+  "title": "实用UI@Sys",
+  "children": [
+    {
+      "id": "JobsButtonDemoVC",
+      "title": "🔘 按钮的替代解决方案",
+      "subtitle": "JobsButtonDemoVC",
+      "swiftType": "JobsButtonDemoVC",
+      "icon": "circle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsButton/JobsButtonDemoVC.swift"
+    },
+    {
+      "id": "UIButtonDemoVC",
+      "title": "🔘 按钮",
+      "subtitle": "UIButtonDemoVC",
+      "swiftType": "UIButtonDemoVC",
+      "icon": "capsule.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@按钮.swift"
+    },
+    {
+      "id": "UIButtonBackgroundColorDemoVC",
+      "title": "🔘 依据状态为按钮设置不同背景颜色",
+      "subtitle": "UIButtonBackgroundColorDemoVC",
+      "swiftType": "UIButtonBackgroundColorDemoVC",
+      "icon": "paintbrush",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@UIButton上背景色 ➤ state/Demo@UIButton上背景色 ➤ state.swift"
+    },
+    {
+      "id": "BaseWebViewDemoVC",
+      "title": "🌞 BaseWebView",
+      "subtitle": "BaseWebViewDemoVC",
+      "swiftType": "BaseWebViewDemoVC",
+      "icon": "safari",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@网页加载互动.swift"
+    },
+    {
+      "id": "UITextFieldDemoVC",
+      "title": "✍️ UITextField",
+      "subtitle": "UITextFieldDemoVC",
+      "swiftType": "UITextFieldDemoVC",
+      "icon": "textbox",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@输入框.swift"
+    },
+    {
+      "id": "UITextViewDemoVC",
+      "title": "✍️ UITextView",
+      "subtitle": "UITextViewDemoVC",
+      "swiftType": "UITextViewDemoVC",
+      "icon": "text.cursor",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@输入文本.swift"
+    },
+    {
+      "id": "JobsHandwritingDemoVC",
+      "title": "✍️ 手写板｜本地保存与离开确认",
+      "subtitle": "JobsHandwritingDemoVC",
+      "swiftType": "JobsHandwritingDemoVC",
+      "icon": "pencil.tip.crop.circle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@手写板/JobsHandwritingDemoVC.swift"
+    },
+    {
+      "id": "EmptyTableViewDemoVC",
+      "title": "🗄️ UITableView",
+      "subtitle": "EmptyTableViewDemoVC",
+      "swiftType": "EmptyTableViewDemoVC",
+      "icon": "list.bullet.rectangle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@UITableView.swift"
+    },
+    {
+      "id": "UITableViewCellCornerDemoVC",
+      "title": "🗄️ UITableView设置圆角和边距",
+      "subtitle": "UITableViewCellCornerDemoVC",
+      "swiftType": "UITableViewCellCornerDemoVC",
+      "icon": "rectangle.roundedtop",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@UITableViewCell切圆角方案/UITableViewCellCornerDemoVC.swift"
+    },
+    {
+      "id": "EmptyCollectionViewDemoVC",
+      "title": "🗄️ UICollectionView",
+      "subtitle": "EmptyCollectionViewDemoVC",
+      "swiftType": "EmptyCollectionViewDemoVC",
+      "icon": "square.grid.2x2",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@UICollectionView.swift"
+    },
+    {
+      "id": "JobsSwiftCommentDemoVC",
+      "title": "💬 JobsSwiftComment",
+      "subtitle": "JobsSwiftCommentDemoVC",
+      "swiftType": "JobsSwiftCommentDemoVC",
+      "icon": "message",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsSwiftComment/JobsSwiftCommentDemoVC.swift"
+    },
+    {
+      "id": "JobsSwiftSearcherDemoVC",
+      "title": "🔍 JobsSwiftSearcher",
+      "subtitle": "JobsSwiftSearcherDemoVC",
+      "swiftType": "JobsSwiftSearcherDemoVC",
+      "icon": "magnifyingglass",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift"
+    },
+    {
+      "id": "JobsContextMenuDemoVC",
+      "title": "👆 3D Touch / Context Menu",
+      "subtitle": "JobsContextMenuDemoVC",
+      "swiftType": "JobsContextMenuDemoVC",
+      "icon": "hand.tap",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityContextMenuDemoVC/JobsOCParityContextMenuDemoVC.swift"
+    },
+    {
+      "id": "JobsButtonCoverCellDemoListVC",
+      "title": "😂 按钮完全覆盖在 Cell 上",
+      "subtitle": "JobsButtonCoverCellDemoListVC",
+      "swiftType": "JobsButtonCoverCellDemoListVC",
+      "icon": "rectangle.grid.1x2",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/JobsButtonCoverCellDemoListVC.swift",
+      "children": [
+        {
+          "id": "JobsButtonCoverCellDemoListVC.tableView",
+          "title": "UITableViewCell 形式",
+          "subtitle": "按钮完整覆盖 UITableViewCell，Cell 负责列表排布",
+          "swiftType": "BtnFullOnTBVCellDemoVC",
+          "icon": "list.bullet.rectangle",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UITableViewCell上.swift"
+        },
+        {
+          "id": "JobsButtonCoverCellDemoListVC.collectionView",
+          "title": "UICollectionViewCell 形式",
+          "subtitle": "按钮完整覆盖 UICollectionViewCell，Cell 负责网格排布",
+          "swiftType": "BtnFullOnCVCellDemoVC",
+          "icon": "square.grid.2x2",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UICollectionViewCell上.swift"
+        }
+      ]
+    },
+    {
+      "id": "JobsNavigationDemoVC",
+      "title": "🧭 系统导航栏@富文本标题",
+      "subtitle": "JobsNavigationDemoVC",
+      "swiftType": "JobsNavigationDemoVC",
+      "icon": "arrow.triangle.turn.up.right.diamond",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@系统导航栏.swift"
+    }
+  ]
+}

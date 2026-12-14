@@ -1,0 +1,38 @@
+{
+  "id": "text",
+  "title": "富文本/普通文本处理",
+  "children": [
+    {
+      "id": "JobsMarkdownDocumentsDemoVC",
+      "title": "📚 Markdown 文档浏览器",
+      "subtitle": "JobsMarkdownDocumentsDemoVC",
+      "swiftType": "JobsMarkdownDocumentsDemoVC",
+      "icon": "book.closed.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@富文本／普通文本处理/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift"
+    },
+    {
+      "id": "RichTextDemoVC",
+      "title": "🌋 富文本",
+      "subtitle": "RichTextDemoVC",
+      "swiftType": "RichTextDemoVC",
+      "icon": "textformat",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@富文本／普通文本处理/Demo@富文本/Demo@富文本.swift"
+    },
+    {
+      "id": "JobsTextDemoVC",
+      "title": "🌋 普通文本和富文本的融合数据类型",
+      "subtitle": "JobsTextDemoVC",
+      "swiftType": "JobsTextDemoVC",
+      "icon": "character.book.closed",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@JobsText.swift"
+    },
+    {
+      "id": "JobsStringCompressionDemoVC",
+      "title": "🗜️ 字符串压缩、解压",
+      "subtitle": "JobsStringCompressionDemoVC",
+      "swiftType": "JobsStringCompressionDemoVC",
+      "icon": "archivebox.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityStringCompressionDemoVC/JobsOCParityStringCompressionDemoVC.swift"
+    }
+  ]
+}

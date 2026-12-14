@@ -1,0 +1,118 @@
+{
+  "id": "external-packages",
+  "title": "Pods集成@其他外源框架使用示例",
+  "children": [
+    {
+      "id": "FSPopoverDemoVC",
+      "title": "🔽 下拉三角小菜单",
+      "subtitle": "FSPopoverDemoVC",
+      "swiftType": "FSPopoverDemoVC",
+      "icon": "arrowtriangle.down.circle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@FSPopoverView.swift"
+    },
+    {
+      "id": "PicLoadDemoVC",
+      "title": "🏞️ 利用第三方进行图片加载",
+      "subtitle": "PicLoadDemoVC",
+      "swiftType": "PicLoadDemoVC",
+      "icon": "photo",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@图片加载/Demo@图片加载.swift"
+    },
+    {
+      "id": "BRPickerDemoVC",
+      "title": "🍚 选择器",
+      "subtitle": "BRPickerDemoVC",
+      "swiftType": "BRPickerDemoVC",
+      "icon": "slider.horizontal.3",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@BRPickerViewSwift.swift"
+    },
+    {
+      "id": "GKPhotoBrowserByUIKitDemoVC",
+      "title": "🌛 朋友圈@GKPhotoBrowserByUIKit",
+      "subtitle": "GKPhotoBrowserByUIKitDemoVC",
+      "swiftType": "GKPhotoBrowserByUIKitDemoVC",
+      "icon": "photo.on.rectangle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift"
+    },
+    {
+      "id": "GKPhotoBrowserByTextureSwiftSupportDemoVC",
+      "title": "🌛 朋友圈@GKPhotoBrowserByTexture",
+      "subtitle": "GKPhotoBrowserByTextureSwiftSupportDemoVC",
+      "swiftType": "GKPhotoBrowserByTextureSwiftSupportDemoVC",
+      "icon": "photo.stack",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift"
+    },
+    {
+      "id": "ComponentKitLikeKitchenSinkVC",
+      "title": "📖 Texture",
+      "subtitle": "ComponentKitLikeKitchenSinkVC",
+      "swiftType": "ComponentKitLikeKitchenSinkVC",
+      "icon": "square.3.layers.3d",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@Texture/Demo@Texture.swift"
+    },
+    {
+      "id": "LunarDemoVC",
+      "title": "📅 日历",
+      "subtitle": "LunarDemoVC",
+      "swiftType": "LunarDemoVC",
+      "icon": "calendar",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@Lunar.swift"
+    },
+    {
+      "id": "XLSXDemoVC",
+      "title": "📊 Excel",
+      "subtitle": "XLSXDemoVC",
+      "swiftType": "XLSXDemoVC",
+      "icon": "tablecells",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@XLSX/Demo@XLSX.swift"
+    },
+    {
+      "id": "PDFDemoVC",
+      "title": "🪵 PDF",
+      "subtitle": "PDFDemoVC",
+      "swiftType": "PDFDemoVC",
+      "icon": "doc.richtext",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@PDF.swift"
+    },
+    {
+      "id": "PromiseKitDemoVC",
+      "title": "😝 PromiseKit",
+      "subtitle": "PromiseKitDemoVC",
+      "swiftType": "PromiseKitDemoVC",
+      "icon": "link",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@PromiseKit/PromiseKitDemoVC.swift"
+    },
+    {
+      "id": "LottieDemoVC",
+      "title": "🧒 Lottie动画",
+      "subtitle": "LottieDemoVC",
+      "swiftType": "LottieDemoVC",
+      "icon": "sparkles",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@Lottie.swift"
+    },
+    {
+      "id": "SkeletonViewDemoVC",
+      "title": "☠️ 骨架屏",
+      "subtitle": "SkeletonViewDemoVC",
+      "swiftType": "SkeletonViewDemoVC",
+      "icon": "rectangle.dashed",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@骨架屏视图/Demo@骨架屏视图.swift"
+    },
+    {
+      "id": "SwiftEntryKitDemoVC",
+      "title": "🌹 弹出方式",
+      "subtitle": "SwiftEntryKitDemoVC",
+      "swiftType": "SwiftEntryKitDemoVC",
+      "icon": "rectangle.portrait.and.arrow.forward",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@SwiftEntryKit/Demo@SwiftEntryKit.swift"
+    },
+    {
+      "id": "LiveChatDemoVC",
+      "title": "💬 LiveChat",
+      "subtitle": "LiveChatDemoVC",
+      "swiftType": "LiveChatDemoVC",
+      "icon": "bubble.left.and.bubble.right",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@LiveChat.swift"
+    }
+  ]
+}

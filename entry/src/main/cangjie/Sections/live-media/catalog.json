@@ -1,0 +1,46 @@
+{
+  "id": "live-media",
+  "title": "直播项目相关",
+  "children": [
+    {
+      "id": "HKLocalRecordVC",
+      "title": "⏺️ 本地录制到系统相册",
+      "subtitle": "HKLocalRecordVC",
+      "swiftType": "HKLocalRecordVC",
+      "icon": "record.circle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@HaishinKit/HaishinKit@本地录制到系统相册.swift"
+    },
+    {
+      "id": "LiveCommentDemoVC",
+      "title": "🌘 直播间@滚动留言",
+      "subtitle": "LiveCommentDemoVC",
+      "swiftType": "LiveCommentDemoVC",
+      "icon": "text.bubble",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@直播间滚动留言模块/Demo@直播间滚动留言模块.swift"
+    },
+    {
+      "id": "HKLiveVC",
+      "title": "📺 直播推流",
+      "subtitle": "HKLiveVC",
+      "swiftType": "HKLiveVC",
+      "icon": "dot.radiowaves.left.and.right",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@HaishinKit/HaishinKit@直播推流.swift"
+    },
+    {
+      "id": "BMPlayerDemoVC",
+      "title": "📹 播放器@BMPlayer(🛜 网络流量监控)",
+      "subtitle": "BMPlayerDemoVC",
+      "swiftType": "BMPlayerDemoVC",
+      "icon": "play.rectangle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@BMPlayer/VC/Demo@BMPlayer.swift"
+    },
+    {
+      "id": "PNPlayerDemoVC",
+      "title": "📹 播放器@PNPlayer",
+      "subtitle": "PNPlayerDemoVC",
+      "swiftType": "PNPlayerDemoVC",
+      "icon": "play.square",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@PNPlayer/Demo@PNPlayer.swift"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "visual-effects",
+  "title": "炫技特效",
+  "children": [
+    {
+      "id": "FoldTableDemoVC",
+      "title": "🗜️ UITableViewCell的折叠效果",
+      "subtitle": "FoldTableDemoVC",
+      "swiftType": "FoldTableDemoVC",
+      "icon": "rectangle.compress.vertical",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@UITableViewCell的折叠效果/Demo@UITableViewCell的折叠效果.swift"
+    },
+    {
+      "id": "JobsWalletDemoVC",
+      "title": "👛 钱包卡片效果",
+      "subtitle": "JobsWalletDemoVC",
+      "swiftType": "JobsWalletDemoVC",
+      "icon": "creditcard",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@钱包卡片效果/Demo@钱包卡片效果.swift"
+    },
+    {
+      "id": "TransparentRegionVC",
+      "title": "☁️ 镂空特效",
+      "subtitle": "TransparentRegionVC",
+      "swiftType": "TransparentRegionVC",
+      "icon": "viewfinder",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@镂空特效/Demo@镂空特效.swift"
+    },
+    {
+      "id": "MosaicDemoListVC",
+      "title": "🧩 打马赛克",
+      "subtitle": "MosaicDemoListVC",
+      "swiftType": "MosaicDemoListVC",
+      "icon": "square.grid.3x3",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@打马赛克/MosaicDemoListVC.swift",
+      "children": [
+        {
+          "id": "MosaicDemoListVC.wholeImage",
+          "title": "整图粗细马赛克",
+          "subtitle": "右侧拖动开关控制马赛克块大小，图片经 SDWebImage 封装加载",
+          "swiftType": "MosaicWholeImageDemoVC",
+          "icon": "square.grid.3x3",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@打马赛克/MosaicWholeImageDemoVC.swift"
+        },
+        {
+          "id": "MosaicDemoListVC.brush",
+          "title": "手势涂抹马赛克",
+          "subtitle": "右上角开关开启后，手指划过的位置局部马赛克，图片经 Kingfisher 封装加载",
+          "swiftType": "MosaicBrushDemoVC",
+          "icon": "paintbrush",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@打马赛克/MosaicBrushDemoVC.swift"
+        }
+      ]
+    },
+    {
+      "id": "JobsLongPressLikeDemoVC",
+      "title": "👍 长按点赞冒泡",
+      "subtitle": "JobsLongPressLikeDemoVC",
+      "swiftType": "JobsLongPressLikeDemoVC",
+      "icon": "hand.thumbsup.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@长按点赞冒泡/JobsLongPressLikeDemoVC.swift"
+    },
+    {
+      "id": "JobsDouyinRefreshDemoVC",
+      "title": "🔴 抖音双球刷新动画",
+      "subtitle": "JobsDouyinRefreshDemoVC",
+      "swiftType": "JobsDouyinRefreshDemoVC",
+      "icon": "music.note",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC.swift"
+    },
+    {
+      "id": "SphereDemoVC",
+      "title": "🌍 球形特效（可拖动点选）",
+      "subtitle": "SphereDemoVC",
+      "swiftType": "SphereDemoVC",
+      "icon": "globe.asia.australia",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@球形特效（可拖动点选）/Demo@球形特效（可拖动点选）.swift"
+    },
+    {
+      "id": "IrregularButtonDemoVC",
+      "title": "🔘 不规则形状按钮",
+      "subtitle": "IrregularButtonDemoVC",
+      "swiftType": "IrregularButtonDemoVC",
+      "icon": "hexagon",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@不规则形状按钮/Demo@不规则形状按钮.swift"
+    },
+    {
+      "id": "JobsCardStackDemoVC",
+      "title": "🃏 GXCard 式滑动卡片堆",
+      "subtitle": "JobsCardStackDemoVC",
+      "swiftType": "JobsCardStackDemoVC",
+      "icon": "rectangle.stack",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityCardStackDemoVC/JobsOCParityCardStackDemoVC.swift"
+    },
+    {
+      "id": "JobsDockingScrollDemoVC",
+      "title": "↕️ 指定 Y 区间拖动并吸附",
+      "subtitle": "JobsDockingScrollDemoVC",
+      "swiftType": "JobsDockingScrollDemoVC",
+      "icon": "arrow.up.and.down.square",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityDockingScrollDemoVC/JobsOCParityDockingScrollDemoVC.swift"
+    },
+    {
+      "id": "SlideToUnlockDemoVC",
+      "title": "🧭 苹果滑动开锁@带骨架屏的呼吸效果",
+      "subtitle": "SlideToUnlockDemoVC",
+      "swiftType": "SlideToUnlockDemoVC",
+      "icon": "lock.open",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@苹果滑动开锁/Demo@苹果滑动开锁.swift"
+    },
+    {
+      "id": "GestureUnlockDemoVC",
+      "title": "🔒 手势解锁",
+      "subtitle": "GestureUnlockDemoVC",
+      "swiftType": "GestureUnlockDemoVC",
+      "icon": "hand.draw",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift"
+    },
+    {
+      "id": "FTDashboadDemoVC",
+      "title": "⏱️ 仪表盘",
+      "subtitle": "FTDashboadDemoVC",
+      "swiftType": "FTDashboadDemoVC",
+      "icon": "speedometer",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@仪表盘/Demo@仪表盘.swift"
+    }
+  ]
+}

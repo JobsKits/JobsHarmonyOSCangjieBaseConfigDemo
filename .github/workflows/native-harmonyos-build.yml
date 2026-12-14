@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify the local Cangjie dependency and catalog
-        run: node Tools/postinstall.mjs
+        run: node Scripts/postinstall.mjs
 
   cangjie-hap:
     name: HarmonyOS Cangjie unsigned HAP
@@ -57,7 +57,7 @@ jobs:
       - name: Run the postInstall hook and compile the Cangjie HAP
         run: |
           mkdir -p "$RUNNER_TEMP/harmony-cangjie-logs"
-          zsh Tools/build.zsh 2>&1 | tee "$RUNNER_TEMP/harmony-cangjie-logs/build.log"
+          zsh Scripts/build.zsh 2>&1 | tee "$RUNNER_TEMP/harmony-cangjie-logs/build.log"
       - name: Verify the Cangjie bundle and entry library
         run: |
           hap=entry/build/default/outputs/default/entry-default-unsigned.hap

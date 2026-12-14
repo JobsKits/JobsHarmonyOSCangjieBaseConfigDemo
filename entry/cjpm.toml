@@ -13,6 +13,9 @@ path = "../JobsByHarmonyPackages/jobsdemocore"
 [dependencies.jobsadvancedmessages]
 path = "../JobsByHarmonyPackages/jobsadvancedmessages"
 
+[dependencies.jobsmediagrid]
+path = "../JobsByHarmonyPackages/jobsmediagrid"
+
 [profile.build]
 incremental = true
 

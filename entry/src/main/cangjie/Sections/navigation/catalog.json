@@ -1,0 +1,38 @@
+{
+  "id": "navigation",
+  "title": "安全推页面（高度自定义）",
+  "children": [
+    {
+      "id": "JobsViewPushDemoVC",
+      "title": "🧩 UIView支持上下左右Push和原路返回",
+      "subtitle": "JobsViewPushDemoVC",
+      "swiftType": "JobsViewPushDemoVC",
+      "icon": "arrow.right.square",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@JobsViewPush/JobsViewPushDemoVC.swift"
+    },
+    {
+      "id": "JobsSideDrawerDemoVC",
+      "title": "🗂️ 侧滑抽屉：方向、比例与跟随模式",
+      "subtitle": "JobsSideDrawerDemoVC",
+      "swiftType": "JobsSideDrawerDemoVC",
+      "icon": "sidebar.left",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@JobsSideDrawer/JobsSideDrawerDemoVC.swift"
+    },
+    {
+      "id": "SafetyPushDemoVC",
+      "title": "⛑️ 支持上下左右安全Push和原路返回",
+      "subtitle": "SafetyPushDemoVC",
+      "swiftType": "SafetyPushDemoVC",
+      "icon": "shield.lefthalf.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@推出页面/Demo@安全Push/Demo@支持上下左右安全Push和原路返回.swift"
+    },
+    {
+      "id": "SafetyPresentDemoVC",
+      "title": "⛑️ 安全Present",
+      "subtitle": "SafetyPresentDemoVC",
+      "swiftType": "SafetyPresentDemoVC",
+      "icon": "rectangle.portrait.and.arrow.right",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@推出页面/Demo@安全Present/Demo@安全Present.swift"
+    }
+  ]
+}

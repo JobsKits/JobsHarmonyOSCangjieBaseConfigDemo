@@ -1,0 +1,134 @@
+{
+  "id": "system-hardware",
+  "title": "系统能力与硬件通信",
+  "children": [
+    {
+      "id": "JobsAppJumpDemoVC",
+      "title": "应用间跳转",
+      "subtitle": "JobsAppJumpDemoVC",
+      "swiftType": "JobsAppJumpDemoVC",
+      "icon": "arrow.up.right.square",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@应用间跳转/JobsAppJumpDemoVC/JobsAppJumpDemoVC.swift"
+    },
+    {
+      "id": "JobsRustOCRDemoVC",
+      "title": "Rust OCR 离线识别",
+      "subtitle": "JobsRustOCRDemoVC",
+      "swiftType": "JobsRustOCRDemoVC",
+      "icon": "doc.text.viewfinder",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@RustOCR/JobsRustOCRDemoVC.swift"
+    },
+    {
+      "id": "JobsARKitDemoVC",
+      "title": "ARKit · 空间实验室",
+      "subtitle": "JobsARKitDemoVC",
+      "swiftType": "JobsARKitDemoVC",
+      "icon": "arkit",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@ARKit/JobsARKitDemoVC.swift"
+    },
+    {
+      "id": "CoreTextLearningDemoVC",
+      "title": "Core Text 排版实验",
+      "subtitle": "CoreTextLearningDemoVC",
+      "swiftType": "CoreTextLearningDemoVC",
+      "icon": "text.magnifyingglass",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift"
+    },
+    {
+      "id": "JobsDeviceGuardDemoVC",
+      "title": "设备越狱风险检测与业务门禁",
+      "subtitle": "JobsDeviceGuardDemoVC",
+      "swiftType": "JobsDeviceGuardDemoVC",
+      "icon": "shield",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.swift"
+    },
+    {
+      "id": "JobsAudioRecorderDemoVC",
+      "title": "本地录音与音频管理",
+      "subtitle": "JobsAudioRecorderDemoVC",
+      "swiftType": "JobsAudioRecorderDemoVC",
+      "icon": "mic.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsAudioRecorder/JobsAudioRecorderDemoVC.swift"
+    },
+    {
+      "id": "JobsVoicePlaybackDemoVC",
+      "title": "语音消息与倍速播放",
+      "subtitle": "JobsVoicePlaybackDemoVC",
+      "swiftType": "JobsVoicePlaybackDemoVC",
+      "icon": "waveform",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift"
+    },
+    {
+      "id": "JobsBluetoothDemoVC",
+      "title": "📶 JobsBluetooth 全能力 Demo",
+      "subtitle": "JobsBluetoothDemoVC",
+      "swiftType": "JobsBluetoothDemoVC",
+      "icon": "antenna.radiowaves.left.and.right",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift"
+    },
+    {
+      "id": "JobsCoreMotionDemoVC",
+      "title": "🧭 CoreMotion DSL Demo",
+      "subtitle": "JobsCoreMotionDemoVC",
+      "swiftType": "JobsCoreMotionDemoVC",
+      "icon": "gyroscope",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@CoreMotion/JobsCoreMotionDemoVC.swift"
+    },
+    {
+      "id": "JobsSceneDelegateDemoVC",
+      "title": "🪟 SceneDelegate 多场景与窗口会话",
+      "subtitle": "JobsSceneDelegateDemoVC",
+      "swiftType": "JobsSceneDelegateDemoVC",
+      "icon": "macwindow.on.rectangle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@SceneDelegate/JobsSceneDelegateDemoVC/JobsSceneDelegateDemoVC.swift"
+    },
+    {
+      "id": "JobsMotionAppIconDemoVC",
+      "title": "📳 动作切换 App 图标",
+      "subtitle": "JobsMotionAppIconDemoVC",
+      "swiftType": "JobsMotionAppIconDemoVC",
+      "icon": "app.badge.checkmark",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@动作切换App图标/JobsMotionAppIconDemoVC.swift"
+    },
+    {
+      "id": "JobsScreenshotTipsDemoVC",
+      "title": "📸 截屏后 Tips 提示",
+      "subtitle": "JobsScreenshotTipsDemoVC",
+      "swiftType": "JobsScreenshotTipsDemoVC",
+      "icon": "camera.viewfinder",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsScreenCapture/JobsScreenshotTipsDemoVC.swift"
+    },
+    {
+      "id": "JobsScreenshotProtectionDemoVC",
+      "title": "🙈 禁止截屏：敏感内容保护",
+      "subtitle": "JobsScreenshotProtectionDemoVC",
+      "swiftType": "JobsScreenshotProtectionDemoVC",
+      "icon": "eye.slash",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsScreenCapture/JobsScreenshotProtectionDemoVC.swift"
+    },
+    {
+      "id": "JobsLandscapeSwitchDemoVC",
+      "title": "📱 全局横竖屏切换",
+      "subtitle": "JobsLandscapeSwitchDemoVC",
+      "swiftType": "JobsLandscapeSwitchDemoVC",
+      "icon": "rectangle.2.swap",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityLandscapeDemoVC/JobsOCParityLandscapeDemoVC.swift"
+    },
+    {
+      "id": "JobsClipboardCueDemoVC",
+      "title": "📋 系统剪贴板及粘贴提示",
+      "subtitle": "JobsClipboardCueDemoVC",
+      "swiftType": "JobsClipboardCueDemoVC",
+      "icon": "doc.on.doc.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityClipboardDemoVC/JobsOCParityClipboardDemoVC.swift"
+    },
+    {
+      "id": "JobsWidgetDemoVC",
+      "title": "📱 iOS Widget",
+      "subtitle": "JobsWidgetDemoVC",
+      "swiftType": "JobsWidgetDemoVC",
+      "icon": "widget.small",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@Widget/JobsWidgetDemoVC.swift"
+    }
+  ]
+}

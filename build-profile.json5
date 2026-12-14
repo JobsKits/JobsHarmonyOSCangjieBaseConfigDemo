@@ -4,8 +4,6 @@
       "name": "default",
       "runtimeOS": "HarmonyOS",
       "compatibleSdkVersion": "6.1.1(24)",
-      "compileSdkVersion": "6.1.1(24)",
-      "targetSdkVersion": "6.1.1(24)",
       "buildOption": {
         "strictMode": {
           "useNormalizedOHMUrl": true,

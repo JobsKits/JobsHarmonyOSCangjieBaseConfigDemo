@@ -1,0 +1,51 @@
+{
+  "id": "database",
+  "title": "数据库",
+  "children": [
+    {
+      "id": "JobsCoreDataDemoVC",
+      "title": "Core Data本地数据库示例",
+      "subtitle": "JobsCoreDataDemoVC",
+      "swiftType": "JobsCoreDataDemoVC",
+      "icon": "cylinder.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@CoreData/JobsCoreDataDemoVC.swift",
+      "section": "原生数据库"
+    },
+    {
+      "id": "FMDBDemoVC",
+      "title": "FMDB示例",
+      "subtitle": "FMDBDemoVC",
+      "swiftType": "FMDBDemoVC",
+      "icon": "cylinder",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@FMDB/Demo@FMDB.swift",
+      "section": "第三方数据库"
+    },
+    {
+      "id": "JobsRealmDemoVC",
+      "title": "Realm示例",
+      "subtitle": "JobsRealmDemoVC",
+      "swiftType": "JobsRealmDemoVC",
+      "icon": "cylinder.split.1x2",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@Realm/JobsRealmDemoVC.swift",
+      "section": "第三方数据库"
+    },
+    {
+      "id": "WCDBDemoVC",
+      "title": "WCDB 示例",
+      "subtitle": "WCDBDemoVC",
+      "swiftType": "WCDBDemoVC",
+      "icon": "externaldrive",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@WCDB/Demo@WCDB.swift",
+      "section": "第三方数据库"
+    },
+    {
+      "id": "ObjectBoxDemoVC",
+      "title": "ObjectBox",
+      "subtitle": "ObjectBoxDemoVC",
+      "swiftType": "ObjectBoxDemoVC",
+      "icon": "shippingbox",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@ObjectBox/ObjectBoxDemoVC.swift",
+      "section": "第三方数据库"
+    }
+  ]
+}

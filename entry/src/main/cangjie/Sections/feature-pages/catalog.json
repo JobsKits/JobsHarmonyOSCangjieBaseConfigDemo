@@ -1,0 +1,70 @@
+{
+  "id": "feature-pages",
+  "title": "一些常见功能模块页面",
+  "children": [
+    {
+      "id": "JobsMomentsGridDemo",
+      "title": "朋友圈",
+      "subtitle": "图文与多媒体",
+      "icon": "photo"
+    },
+    {
+      "id": "MessageListDemoVC",
+      "title": "消息",
+      "subtitle": "MessageListDemoVC",
+      "swiftType": "MessageListDemoVC",
+      "icon": "envelope",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/经典的消息页面/MessageListDemoVC.swift"
+    },
+    {
+      "id": "JobsPostDraftDemoVC",
+      "title": "📝 图文发帖编辑与草稿存取",
+      "subtitle": "JobsPostDraftDemoVC",
+      "swiftType": "JobsPostDraftDemoVC",
+      "icon": "square.and.pencil",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityPostDraftDemoVC/JobsOCParityPostDraftDemoVC.swift"
+    },
+    {
+      "id": "LGOEditProfileDemoVC",
+      "title": "🔥 编辑个人资料",
+      "subtitle": "LGOEditProfileDemoVC",
+      "swiftType": "LGOEditProfileDemoVC",
+      "icon": "person.crop.circle",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift"
+    },
+    {
+      "id": "HomeLinkageDemoListVC",
+      "title": "🏠 首页联动",
+      "subtitle": "HomeLinkageDemoListVC",
+      "swiftType": "HomeLinkageDemoListVC",
+      "icon": "rectangle.split.2x1",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@首页联动/VC/HomeLinkageDemoListVC.swift",
+      "children": [
+        {
+          "id": "HomeLinkageDemoListVC.cashback",
+          "title": "🏠 首页联动",
+          "subtitle": "JXSegmentedView 页签联动示例",
+          "swiftType": "CashbackRootVC",
+          "icon": "rectangle.split.2x1",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@首页联动/VC/Demo@首页联动.swift"
+        },
+        {
+          "id": "HomeLinkageDemoListVC.linkageMenu",
+          "title": "🧭 首页联动切换子页面@Pod",
+          "subtitle": "",
+          "swiftType": "JobsSwiftLinkageMenuViewDemoVC",
+          "icon": "sidebar.left",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@补充资料与示例/Demo@首页联动切换子页面/JobsSwiftLinkageMenuViewDemoVC.swift"
+        }
+      ]
+    },
+    {
+      "id": "JobsAppDoorDemoVC",
+      "title": "🔑 JobsAppDoor｜双风格认证",
+      "subtitle": "JobsAppDoorDemoVC",
+      "swiftType": "JobsAppDoorDemoVC",
+      "icon": "key",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@注册登陆（JobsAppDoor）/Demo@注册登陆（JobsAppDoor）.swift"
+    }
+  ]
+}

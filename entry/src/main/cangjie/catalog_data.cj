@@ -1,4 +1,4 @@
-// Generated from resources/rawfile/catalog.json by Tools/postinstall.mjs --write-catalog.
+// Generated from resources/rawfile/catalog.json by Scripts/postinstall.mjs --write-catalog.
 package ohos_app_cangjie_entry
 
 let demoGroups: Array<DemoGroup> = [
@@ -15,6 +15,9 @@ let demoGroups: Array<DemoGroup> = [
     DemoItem("JobsRealmDemoVC", "Realm示例", "JobsRealmDemoVC", []),
     DemoItem("WCDBDemoVC", "WCDB 示例", "WCDBDemoVC", []),
     DemoItem("ObjectBoxDemoVC", "ObjectBox", "ObjectBoxDemoVC", [])
+  ]),
+  DemoGroup("basic-navigation", "基础功能与导航容器", [
+    DemoItem("JobsMediaGridDemo", "九宫格", "资源编辑与浏览", [])
   ]),
   DemoGroup("system-hardware", "系统能力与硬件通信", [
     DemoItem("JobsAppJumpDemoVC", "应用间跳转", "JobsAppJumpDemoVC", []),
@@ -183,6 +186,7 @@ let demoGroups: Array<DemoGroup> = [
     DemoItem("SnapKitAnimationDemoVC", "SnapKit 约束动画", "SnapKitAnimationDemoVC", [])
   ]),
   DemoGroup("feature-pages", "一些常见功能模块页面", [
+    DemoItem("JobsMomentsGridDemo", "朋友圈", "图文与多媒体", []),
     DemoItem("MessageListDemoVC", "消息", "MessageListDemoVC", []),
     DemoItem("JobsPostDraftDemoVC", "📝 图文发帖编辑与草稿存取", "JobsPostDraftDemoVC", []),
     DemoItem("LGOEditProfileDemoVC", "🔥 编辑个人资料", "LGOEditProfileDemoVC", []),

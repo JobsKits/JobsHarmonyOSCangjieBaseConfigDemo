@@ -1,0 +1,30 @@
+{
+  "id": "other",
+  "title": "其他",
+  "children": [
+    {
+      "id": "SwiftPackageManagerDemoVC",
+      "title": "📦 本地 SPM 综合能力",
+      "subtitle": "SwiftPackageManagerDemoVC",
+      "swiftType": "SwiftPackageManagerDemoVC",
+      "icon": "shippingbox.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@其他/Demo@SwiftPackageManager/SwiftPackageManagerDemoVC.swift"
+    },
+    {
+      "id": "SafeCodableDemoVC",
+      "title": "🛢️ 解码",
+      "subtitle": "SafeCodableDemoVC",
+      "swiftType": "SafeCodableDemoVC",
+      "icon": "doc.text",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@解码.swift"
+    },
+    {
+      "id": "SnowflakeDemoVC",
+      "title": "❄️ 雪花算法",
+      "subtitle": "SnowflakeDemoVC",
+      "swiftType": "SnowflakeDemoVC",
+      "icon": "snowflake",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@Snowflake.swift"
+    }
+  ]
+}

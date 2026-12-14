@@ -1,0 +1,54 @@
+{
+  "id": "labels",
+  "title": "Label",
+  "children": [
+    {
+      "id": "AnimationEffectLabelDemoVC",
+      "title": "🏷️ 动效数字标签",
+      "subtitle": "AnimationEffectLabelDemoVC",
+      "swiftType": "AnimationEffectLabelDemoVC",
+      "icon": "textformat.123",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@动效数字标签/Demo@动效数字（普通标签）.swift"
+    },
+    {
+      "id": "UILabelScrollingDemoVC",
+      "title": "🏷️ UILabel+Scrolling｜四种定尺寸文字策略",
+      "subtitle": "UILabelScrollingDemoVC",
+      "swiftType": "UILabelScrollingDemoVC",
+      "icon": "text.line.last.and.arrowtriangle.forward",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@UILabel文字滚动/UILabelScrollingDemoVC.swift"
+    },
+    {
+      "id": "JobsLabelBehaviorDemoVC",
+      "title": "🏷️ UILabel / UIButton.titleLabel 表现列表",
+      "subtitle": "JobsLabelBehaviorDemoVC",
+      "swiftType": "JobsLabelBehaviorDemoVC",
+      "icon": "character.textbox",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityLabelBehaviorDemoVC/JobsOCParityLabelBehaviorDemoVC.swift"
+    },
+    {
+      "id": "JobsInteractiveLabelDemoVC",
+      "title": "🏷️ 可交互自定义 Label",
+      "subtitle": "JobsInteractiveLabelDemoVC",
+      "swiftType": "JobsInteractiveLabelDemoVC",
+      "icon": "hand.tap.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityInteractiveLabelDemoVC/JobsOCParityInteractiveLabelDemoVC.swift"
+    },
+    {
+      "id": "JobsBulletTextDemoVC",
+      "title": "• 带小圆点文本及对齐",
+      "subtitle": "JobsBulletTextDemoVC",
+      "swiftType": "JobsBulletTextDemoVC",
+      "icon": "list.bullet.indent",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift"
+    },
+    {
+      "id": "JobsLabelRotationDemoVC",
+      "title": "🔄 UILabel 文字旋转",
+      "subtitle": "JobsLabelRotationDemoVC",
+      "swiftType": "JobsLabelRotationDemoVC",
+      "icon": "rotate.right",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift"
+    }
+  ]
+}

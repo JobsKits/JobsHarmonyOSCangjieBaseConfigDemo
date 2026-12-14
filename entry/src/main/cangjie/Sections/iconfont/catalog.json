@@ -1,0 +1,56 @@
+{
+  "id": "iconfont",
+  "title": "阿里巴巴矢量图标库",
+  "children": [
+    {
+      "id": "JobsIconfontDemoListVC",
+      "title": "JobsIconfont｜图片、图标字体与文字字体",
+      "subtitle": "JobsIconfontDemoListVC",
+      "swiftType": "JobsIconfontDemoListVC",
+      "icon": "square.text.square.fill",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontDemoListVC.swift",
+      "children": [
+        {
+          "id": "JobsIconfontDemoListVC.remoteImage",
+          "title": "远程图片与错误兜底",
+          "subtitle": "先显示本地图标字体占位图，成功替换；错误 URL 保持兜底图",
+          "swiftType": "JobsIconfontRemoteImageDemoVC",
+          "icon": "photo",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontRemoteImageDemoVC.swift"
+        },
+        {
+          "id": "JobsIconfontDemoListVC.reuse",
+          "title": "列表复用与防串图",
+          "subtitle": "快速滚动时自动取消旧任务，并按资源 ID 丢弃过期回调",
+          "swiftType": "JobsIconfontReuseListDemoVC",
+          "icon": "arrow.left.arrow.right",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontReuseListDemoVC.swift"
+        },
+        {
+          "id": "JobsIconfontDemoListVC.cache",
+          "title": "缓存命中、清理与重载",
+          "subtitle": "同一资源自动加载两次观察缓存，再一键清理并强制重载",
+          "swiftType": "JobsIconfontCacheDemoVC",
+          "icon": "list.bullet",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontCacheDemoVC.swift"
+        },
+        {
+          "id": "JobsIconfontDemoListVC.iconFont",
+          "title": "Icon Font / Unicode / UIImage",
+          "subtitle": "业务只使用语义枚举，字体名和 Unicode 全部藏在框架内",
+          "swiftType": "JobsIconfontGlyphDemoVC",
+          "icon": "square.text.square.fill",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontGlyphDemoVC.swift"
+        },
+        {
+          "id": "JobsIconfontDemoListVC.textFont",
+          "title": "阿里妈妈文字字体",
+          "subtitle": "CoreText 动态注册阿里妈妈数智体，不要求配置 UIAppFonts",
+          "swiftType": "JobsIconfontTextFontDemoVC",
+          "icon": "checkmark.seal",
+          "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontTextFontDemoVC.swift"
+        }
+      ]
+    }
+  ]
+}

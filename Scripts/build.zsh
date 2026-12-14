@@ -41,27 +41,22 @@ download_from_mirror() {
   done
 }
 
-cangjie_sdk_ready() {
-  local sdk="$1" compiler_format
-  [[ -f "$sdk/$cangjie_plugin/index.js" && -r "$sdk/$cangjie_plugin/index.js" && -d "$sdk/api" && \
+cangjie_sdk_version() {
+  local sdk="$1" plugin="${2:-$1/$cangjie_plugin}" compiler_format manifest version
+  [[ -f "$plugin/index.js" && -r "$plugin/index.js" && -d "$sdk/api" && \
     -x "$sdk/build-tools/bin/cjc" && \
     ( -x "$sdk/build-tools/tools/bin/cjpm" || -x "$sdk/build-tools/bin/cjpm" ) ]] || return 1
   compiler_format="$(/usr/bin/file -bL "$sdk/build-tools/bin/cjc")" || return 1
   [[ "$compiler_format" == *Mach-O*"$host_arch"* ]] || return 1
-  # 仓颉组件的 apiVersion 与项目 compileSdkVersion 的编号独立。
-  "$node_bin" -e '
-    const { existsSync, readFileSync } = require("node:fs");
-    const { join } = require("node:path");
-    const files = ["oh-uni-package.json", "uni-package.json"];
-    const manifest = files.map(file => join(process.argv[1], file)).find(file => existsSync(file));
-    if (!manifest) process.exit(1);
-    try {
-      const { version } = JSON.parse(readFileSync(manifest, "utf8"));
-      process.exitCode = typeof version === "string" && version.trim() ? 0 : 1;
-    } catch {
-      process.exitCode = 1;
-    }
-  ' "$sdk"
+  # 仓颉组件版本独立于鸿蒙平台 API，从组件自己的清单读取。
+  for manifest in "$sdk/oh-uni-package.json" "$sdk/uni-package.json"; do
+    [[ -r "$manifest" ]] || continue
+    version="$(/usr/bin/plutil -extract version raw -o - "$manifest" 2>/dev/null)" || continue
+    [[ "$version" =~ '^[0-9]+(\.[0-9]+)+([+-][A-Za-z0-9.-]+)?$' ]] || continue
+    print -r -- "$version"
+    return 0
+  done
+  return 1
 }
 
 cangjie_sdk_candidates() {
@@ -70,7 +65,7 @@ cangjie_sdk_candidates() {
   for index in "$1"/**/cangjie-build-support/index.js(N.); do
     [[ "$index" == */"$cangjie_plugin"/index.js ]] || continue
     candidate="${index%/$cangjie_plugin/index.js}"
-    if cangjie_sdk_ready "$candidate"; then
+    if cangjie_sdk_version "$candidate" >/dev/null; then
       matches+=("$candidate")
     fi
   done
@@ -85,17 +80,17 @@ check_cangjie_mirror() (
   print -u2 -r -- "缺少鸿蒙仓颉 SDK，正在查询 SDL 镜像 $mirror"
   download_from_mirror "$mirror" "$listing" || return $?
   if /usr/bin/grep -Eiq 'href="[^"]*cangjie[^"]*\.zip"' "$listing"; then
-    print -u2 'SDL 镜像列出了仓颉归档。需要已核实的 API 24 制品地址和独立 SHA-256 才能安装。'
+    print -u2 'SDL 镜像列出了仓颉归档。需要与当前 DevEco 工具链配套的制品地址和独立 SHA-256。'
   else
     print -u2 'SDL 镜像缺少仓颉 SDK 制品。常规 CLT 不含 @ohos/cangjie-build-support。'
   fi
-  print -u2 '请提供获授权的 API 24 仓颉 SDK ZIP（CANGJIE_SDK_ARCHIVE）或已核验的 SDL 镜像 ZIP 地址（CANGJIE_SDK_ARCHIVE_URL），以及独立校验值 CANGJIE_SDK_SHA256。'
+  print -u2 '请提供与当前工具链配套且获授权的仓颉 SDK ZIP（CANGJIE_SDK_ARCHIVE）或已核验的 SDL 镜像 ZIP 地址（CANGJIE_SDK_ARCHIVE_URL），以及独立校验值 CANGJIE_SDK_SHA256。'
   return 2
 )
 
 install_cangjie_sdk() (
   local archive="${CANGJIE_SDK_ARCHIVE:-}" url="${CANGJIE_SDK_ARCHIVE_URL:-}"
-  local digest="${CANGJIE_SDK_SHA256:-}" stage checksum source candidate destination sdk_zip
+  local digest="${CANGJIE_SDK_SHA256:-}" stage checksum source candidate destination sdk_zip component_version
   local -a matches=() nested_archives=()
   if [[ -n "$archive" && -n "$url" ]]; then
     print -u2 '请只配置一个仓颉 SDK 制品来源。'
@@ -125,7 +120,7 @@ install_cangjie_sdk() (
   trap 'exit 143' TERM
   destination="$sdk_cache/sdk-${digest:l}"
   source="${url:-本地授权包 ${archive:t}}"
-  print -u2 -r -- "准备鸿蒙仓颉 SDK（API 24，macOS $host_arch）。来源 $source。用户缓存 $sdk_cache。"
+  print -u2 -r -- "准备鸿蒙仓颉 SDK（macOS $host_arch）。来源 $source。用户缓存 $sdk_cache。"
   if [[ -n "$url" ]]; then
     download_from_mirror "$url" "$stage/sdk.zip" || return $?
   else
@@ -157,9 +152,10 @@ install_cangjie_sdk() (
     return 2
   fi
   candidate="${matches[1]}"
-  printf 'source=%s\nsha256=%s\napi=24\narch=%s\n' "$source" "${digest:l}" "$host_arch" > "$candidate/.jobs-sdk-receipt" || return 1
+  component_version="$(cangjie_sdk_version "$candidate")" || return 2
+  printf 'source=%s\nsha256=%s\nversion=%s\narch=%s\n' "$source" "${digest:l}" "$component_version" "$host_arch" > "$candidate/.jobs-sdk-receipt" || return 1
   if [[ -e "$destination" || -L "$destination" ]]; then
-    if cangjie_sdk_ready "$destination"; then
+    if cangjie_sdk_version "$destination" >/dev/null; then
       print -r -- "$destination"
       return 0
     fi
@@ -174,90 +170,135 @@ install_cangjie_sdk() (
       if (error.code !== "ENOTEMPTY" && error.code !== "EEXIST") throw error;
       process.exitCode = 1;
     }
-  ' "$candidate" "$destination" && ! cangjie_sdk_ready "$destination"; then
+  ' "$candidate" "$destination" && ! cangjie_sdk_version "$destination" >/dev/null; then
     print -u2 '无法发布仓颉 SDK 到用户缓存。'
     return 1
   fi
-  cangjie_sdk_ready "$destination" || return 2
+  cangjie_sdk_version "$destination" >/dev/null || return 2
   print -u2 -r -- "仓颉 SDK 已安装并通过预检 $destination"
   print -r -- "$destination"
 )
 
 prepare_cangjie_sdk() {
-  local installed_sdk="$HOME/.cangjie-sdk" candidate digest="${CANGJIE_SDK_SHA256:-}"
-  local -a candidates=()
+  local installed_sdk="$HOME/.cangjie-sdk" candidate root version best_version='' digest="${CANGJIE_SDK_SHA256:-}"
+  local -a candidates=() matches=()
   if [[ -n "${DEVECO_CANGJIE_PATH:-}${CANGJIE_BUILD_SUPPORT_PATH:-}" ]]; then
     support_dir="${CANGJIE_BUILD_SUPPORT_PATH:-${DEVECO_CANGJIE_PATH:-$installed_sdk}/$cangjie_plugin}"
-    if [[ -f "$support_dir/index.js" && -r "$support_dir/index.js" ]]; then
-      if [[ "$support_dir" == */"$cangjie_plugin" ]]; then
-        installed_sdk="${support_dir%/$cangjie_plugin}"
-      fi
-      DEVECO_CANGJIE_PATH="${DEVECO_CANGJIE_PATH:-$installed_sdk}"
+    if [[ "$support_dir" == */"$cangjie_plugin" ]]; then
+      installed_sdk="${support_dir%/$cangjie_plugin}"
+    fi
+    candidate="${DEVECO_CANGJIE_PATH:-$installed_sdk}"
+    if cangjie_sdk_version "$candidate" "$support_dir" >/dev/null; then
+      DEVECO_CANGJIE_PATH="$candidate"
       return 0
     fi
-    print -u2 -r -- "显式配置的仓颉插件目录缺少 index.js：$support_dir"
+    print -u2 -r -- "显式仓颉配置缺少本机架构的完整 SDK、组件清单或构建插件：$candidate / $support_dir"
     return 2
   fi
   if [[ "$digest" =~ '^[[:xdigit:]]{64}$' ]]; then
-    candidates=( "$sdk_cache"/sdk-"${digest:l}"(N/) "$sdk_cache"/sdk-"${digest:l}"-*(N/) )
+    candidates=( "$cangjie_cache"/*/sdk-"${digest:l}"(N/) "$cangjie_cache"/*/sdk-"${digest:l}"-*(N/) )
   elif [[ -z "$digest${CANGJIE_SDK_ARCHIVE:-}${CANGJIE_SDK_ARCHIVE_URL:-}" ]]; then
-    candidates=( "$installed_sdk" "$installed_sdk/6.1.1/cangjie" "$installed_sdk/6.1/cangjie" "$sdk_cache"/sdk-*(N/) )
+    for root in "$installed_sdk" "$cangjie_cache" "$tool_root/sdk/default/cangjie" "$tool_root/sdk/default/openharmony/cangjie"; do
+      [[ -d "$root" ]] || continue
+      cangjie_sdk_candidates "$root"
+      candidates+=( "${matches[@]}" )
+    done
   fi
   for candidate in "${candidates[@]}"; do
-    if cangjie_sdk_ready "$candidate"; then
+    version="$(cangjie_sdk_version "$candidate")" || continue
+    if [[ -z "$best_version" ]] || is-at-least "$best_version" "$version"; then
+      best_version="$version"
       DEVECO_CANGJIE_PATH="$candidate"
-      support_dir="$candidate/$cangjie_plugin"
-      return 0
     fi
   done
-  DEVECO_CANGJIE_PATH="$(install_cangjie_sdk)" || return $?
+  if [[ -z "$best_version" ]]; then
+    DEVECO_CANGJIE_PATH="$(install_cangjie_sdk)" || return $?
+  fi
   support_dir="$DEVECO_CANGJIE_PATH/$cangjie_plugin"
+}
+
+select_harmony_toolchain() {
+  local root sdk tools node_home version api manifest
+  local -a candidates=()
+  if [[ -n "${JOBS_HARMONY_CLT_HOME:-}" ]]; then
+    root="${JOBS_HARMONY_CLT_HOME:A}"
+    [[ "$root" != *.app ]] || root="$root/Contents"
+    candidates=( "$root" )
+  else
+    candidates=( /Applications/*DevEco*.app/Contents(N/) "$HOME"/Applications/*DevEco*.app/Contents(N/)
+      "$HOME/Library/Application Support/JobsHarmonySimulator"/clt-*(N/) )
+  fi
+
+  for root in "${candidates[@]}"; do
+    sdk="$root/sdk/default/openharmony"
+    [[ -d "$root/sdk/default/hms/ets" && -d "$sdk/native/sysroot" ]] || continue
+    manifest="$sdk/ets/oh-uni-package.json"
+    version="$(/usr/bin/plutil -extract version raw -o - "$manifest" 2>/dev/null)" || continue
+    api="$(/usr/bin/plutil -extract apiVersion raw -o - "$manifest" 2>/dev/null)" || continue
+    [[ "$api" == <1-> && "$version" =~ '^[0-9]+(\.[0-9]+)+$' ]] || continue
+
+    if [[ -d "$root/tools/hvigor" ]]; then
+      tools="$root/tools"
+      node_home="$tools/node"
+    else
+      tools="$root"
+      node_home="$root/tool/node"
+    fi
+    [[ -x "$node_home/bin/node" && -x "$tools/ohpm/bin/ohpm" && \
+      -f "$tools/hvigor/hvigor/bin/hvigor.js" && -r "$tools/hvigor/hvigor-ohos-plugin/package.json" ]] || continue
+
+    if (( api > sdk_api )) || { (( api == sdk_api )) && is-at-least "$sdk_version" "$version"; }; then
+      sdk_api="$api"
+      sdk_version="$version"
+      tool_root="$root"
+      tool_dir="$tools"
+      node_bin="$node_home/bin/node"
+    fi
+  done
+
+  if [[ -z "$tool_root" ]]; then
+    print -u2 '未找到具备 Node、Hvigor、OHPM 和原生 sysroot 的完整鸿蒙工具链。可通过 JOBS_HARMONY_CLT_HOME 指定已验证的 DevEco Studio 或命令行工具目录。'
+    return 2
+  fi
 }
 
 main() {
   set -euo pipefail
   setopt NO_NOMATCH
+  autoload -Uz is-at-least
 
-  local tool_root="${JOBS_HARMONY_CLT_HOME:-}"
-  if [[ -z "$tool_root" ]]; then
-    print -u2 'Set JOBS_HARMONY_CLT_HOME to the verified HarmonyOS 6.1.1.280 command-line-tools directory.'
-    return 2
-  fi
-  tool_root="${tool_root:A}"
-  local node_bin="$tool_root/tool/node/bin/node"
-  local hvigor_js="$tool_root/hvigor/hvigor/bin/hvigor.js"
-  local ohpm_bin="$tool_root/ohpm/bin/ohpm"
-  local host_arch sdk_cache support_dir
+  local tool_root='' tool_dir='' node_bin='' sdk_version='' sdk_api=0
+  local host_arch sdk_cache support_dir component_version
+  local cangjie_cache="$HOME/Library/Caches/JobsSoftwareEnvironments/HarmonyOS/Cangjie"
+  select_harmony_toolchain || return $?
   export DEVECO_SDK_HOME="$tool_root/sdk"
-  export DEVECO_NODE_HOME="$tool_root/tool/node"
-  if [[ ! -x "$node_bin" || ! -f "$hvigor_js" || ! -x "$ohpm_bin" || ! -d "$DEVECO_SDK_HOME/default/openharmony/ets" ]]; then
-    print -u2 'The selected HarmonyOS toolchain lacks Node, Hvigor, OHPM or the SDK.'
-    return 2
+  export DEVECO_NODE_HOME="${node_bin:h:h}"
+  if [[ -x "$tool_root/jbr/Contents/Home/bin/java" ]]; then
+    export JAVA_HOME="$tool_root/jbr/Contents/Home"
   fi
+  print -r -- "鸿蒙工具链：API $sdk_api / SDK $sdk_version，$tool_root"
 
-  if [[ ! -d "$DEVECO_SDK_HOME/default/openharmony/native/sysroot" ]]; then
-    print -u2 'The HarmonyOS SDK is missing its native sysroot. Use the complete DevEco SDK.'
-    return 2
-  fi
   host_arch="$(/usr/bin/uname -m)"
-  sdk_cache="$HOME/Library/Caches/JobsSoftwareEnvironments/HarmonyOS/Cangjie/api24-$host_arch"
+  sdk_cache="$cangjie_cache/$host_arch"
   prepare_cangjie_sdk || return $?
   export DEVECO_CANGJIE_PATH="${DEVECO_CANGJIE_PATH:A}"
   export CANGJIE_BUILD_SUPPORT_PATH="${support_dir:A}"
+  component_version="$(cangjie_sdk_version "$DEVECO_CANGJIE_PATH" "$CANGJIE_BUILD_SUPPORT_PATH")" || return 2
+  print -r -- "仓颉组件：$component_version，$DEVECO_CANGJIE_PATH"
 
   export PATH="${node_bin:h}:$PATH"
   export npm_config_offline=true
   links="$(mktemp -d "${TMPDIR:-/tmp}/jobs-harmony-cangjie-hvigor.XXXXXX")"
   trap cleanup EXIT
   mkdir -p "$links/node_modules/@ohos"
-  ln -s "$tool_root/hvigor/hvigor" "$links/node_modules/@ohos/hvigor"
-  ln -s "$tool_root/hvigor/hvigor-ohos-plugin" "$links/node_modules/@ohos/hvigor-ohos-plugin"
+  ln -s "$tool_dir/hvigor/hvigor" "$links/node_modules/@ohos/hvigor"
+  ln -s "$tool_dir/hvigor/hvigor-ohos-plugin" "$links/node_modules/@ohos/hvigor-ohos-plugin"
   ln -s "$CANGJIE_BUILD_SUPPORT_PATH" "$links/node_modules/@ohos/cangjie-build-support"
   export NODE_PATH="$links/node_modules"
 
   cd "$project_dir"
-  "$ohpm_bin" install --all --strict_ssl true --retry_times 0 --fetch_timeout 10000
-  "$node_bin" "$hvigor_js" --mode module -p product=default -p module=entry@default assembleHap --no-daemon --no-parallel --optimization-strategy memory --offline
+  "$tool_dir/ohpm/bin/ohpm" install --all --strict_ssl true --retry_times 0 --fetch_timeout 10000
+  "$node_bin" "$tool_dir/hvigor/hvigor/bin/hvigor.js" --mode module -p product=default -p module=entry@default assembleHap --no-daemon --no-parallel --optimization-strategy memory --offline
 }
 
 main "$@"
