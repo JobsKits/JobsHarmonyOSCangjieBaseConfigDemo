@@ -12,7 +12,7 @@
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
-| 2 | 4 | 6 | 158 | 170 |
+| 2 | 5 | 6 | 158 | 171 |
 
 「已接入」和「部分实现」记录仓颉源码的接入范围。所有路由可在目录中查看，设备运行状态见资产盘点。 [仓颉目录与搜索](../entry/src/main/cangjie/catalog_model.cj)
 
@@ -29,6 +29,7 @@
 | 微应用与容器技术学习 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift>) · 调试入口有截图 | 源码确认占位，HAP 待构建 |
 | 微应用与容器技术学习 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift>) · 调试入口有截图 | 源码确认占位，HAP 待构建 |
 | 微应用与容器技术学习 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift>) · 调试入口有截图 | 源码确认占位，HAP 待构建 |
+| 数据库 | [**JobsMobileDB**](../entry/src/main/cangjie/Sections/database/README.md) | `JobsMobileDBDemo` | 部分实现 | [mobile_database_lab.cj](../entry/src/main/cangjie/mobile_database_lab.cj) | 离线消息、回执和账号隔离 | — | 已核对目录和双架构原生库链接，宿主编译及运行待验。 |
 | 数据库 | Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@CoreData/JobsCoreDataDemoVC.swift>) · 调试入口有截图 | 源码确认占位，HAP 待构建 |
 | 数据库 | FMDB示例 | `FMDBDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@FMDB/Demo@FMDB.swift>) · 调试入口有截图 | 源码确认占位，HAP 待构建 |
 | 数据库 | Realm示例 | `JobsRealmDemoVC` | 待移植 | — | — | [源码](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@Realm/JobsRealmDemoVC.swift>) · 调试入口有截图 | 源码确认占位，HAP 待构建 |

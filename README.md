@@ -1,5 +1,18 @@
 # <span id="前言">原生 HarmonyOS 仓颉 Demo</span>
 
+[![HarmonyOS · Cangjie](https://img.shields.io/badge/HarmonyOS-Cangjie-2267b2)](./entry)
+[![HarmonyOS 最低兼容 SDK](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/main/build-profile.json5&query=%24.app.products%5B0%5D.compatibleSdkVersion&label=min%20SDK&color=0f766e)](./build-profile.json5)
+[![设备类型](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/main/entry/src/main/module.json5&query=%24.module.deviceTypes%5B*%5D&label=devices&color=0369a1)](./entry/src/main/module.json5)
+[![仓颉编译器](https://img.shields.io/badge/dynamic/toml?url=https://raw.githubusercontent.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/main/entry/cjpm.toml&query=%24.package.cjc-version&label=cjc&color=6554b9)](./entry/cjpm.toml)
+[![CI · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/native-harmonyos-build.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/actions/workflows/native-harmonyos-build.yml?query=branch%3Amain)<br>
+[![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo)
+[![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/forks)
+[![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/issues)
+[![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/pulls)
+[![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/commits/main/)
+[![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo)
+[![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsHarmonyOSCangjieBaseConfigDemo/tree/main)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 [toc]
@@ -9,6 +22,8 @@
 原生 [**HarmonyOS**](https://developer.huawei.com/consumer/cn/harmonyos/) 功能实验室，使用 [**仓颉**](https://developer.huawei.com/consumer/cn/cangjie)、ArkUI 和 Stage 应用模型。应用包名为 `com.jobs.harmonyos.cangjie`。工程自带源码、资源和本地 CJPM 包，可单独复制。功能目录承接 <u>[**Swift**](https://www.swift.org/)</u> UIKit 资产盘点。
 
 首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<entry/src/main/cangjie/Sections/README.md>)。
+
+从首页 → 数据库 → [**JobsMobileDB**](./entry/src/main/cangjie/Sections/database/README.md) 进入离线消息演示。[本地库](./JobsByHarmonyPackages/JobsMobileDB/README.md)提供读写和回执接口。先写入 1,000 条，再离线发送一条。重新打开应用核对待发送为 1，点击「重复确认」后应为已发送 1、待发送 0。本地依赖安装和两种架构的原生链接检查通过。缺少仓颉编译器和构建插件，宿主编译和运行待验。[验证记录](./项目相关报告/JobsMobileDB/verification.json)
 
 ## 一、构建和运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

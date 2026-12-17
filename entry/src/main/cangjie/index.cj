@@ -1233,7 +1233,9 @@ class EntryView {
                 .backgroundColor(this.cardColor())
                 .borderRadius(12)
         }
-        if (item.id == countdownRoute) {
+        if (item.id == "JobsMobileDBDemo") {
+            JobsMobileDatabaseLab(foreground: this.foreground(), secondary: this.muted(), surface: this.cardColor())
+        } else if (item.id == countdownRoute) {
             this.countdownContent()
         } else if (item.id == textRoute) {
             this.textContent(summarizeText(this.textInput))

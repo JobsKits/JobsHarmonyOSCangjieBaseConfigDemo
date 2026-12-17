@@ -10,6 +10,7 @@ let demoGroups: Array<DemoGroup> = [
     DemoItem("JobsPWADemoVC", "PWA：原生离线包与 Service Worker", "JobsPWADemoVC", [])
   ]),
   DemoGroup("database", "数据库", [
+    DemoItem("JobsMobileDBDemo", "JobsMobileDB", "离线消息与回执", []),
     DemoItem("JobsCoreDataDemoVC", "Core Data本地数据库示例", "JobsCoreDataDemoVC", []),
     DemoItem("FMDBDemoVC", "FMDB示例", "FMDBDemoVC", []),
     DemoItem("JobsRealmDemoVC", "Realm示例", "JobsRealmDemoVC", []),

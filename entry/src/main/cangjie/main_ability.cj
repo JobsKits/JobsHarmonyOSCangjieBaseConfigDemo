@@ -11,6 +11,7 @@ class MainAbility <: UIAbility {
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
         Environment.envProp<ColorMode>("colorMode", ColorMode.Light)
+        databaseFilesDir = this.context.filesDir
         windowStage.loadContent("EntryView")
     }
 }

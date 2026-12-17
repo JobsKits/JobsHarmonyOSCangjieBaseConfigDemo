@@ -10,14 +10,21 @@
 
 ## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-本组入口由 [catalog.json](./catalog.json) 定义。
+> 本组入口由 [catalog.json](./catalog.json) 定义。
 
 | 应用内入口 | 路由 ID | 源码或分派 |
 | --- | --- | --- |
+| [**JobsMobileDB**](../../mobile_database_lab.cj) | `JobsMobileDBDemo` | [mobile_database_lab.cj](../../mobile_database_lab.cj) |
 | Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
 | FMDB示例 | `FMDBDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
 | Realm示例 | `JobsRealmDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
 | WCDB 示例 | `WCDBDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
 | ObjectBox | `ObjectBoxDemoVC` | 由本平台演示入口分派，支持状态以入口为准 |
+
+默认打开模拟账号 A，按消息编号倒序显示，每页 50 条。「重开校验」关闭再打开文件并核对计数。「回滚校验」故意触发唯一键冲突。切换至 B 可核对数据隔离。清空操作需确认，仅清除当前账号的演示消息和待发队列。「万条测速」写入独立库，页面继续显示原账号和页码。
+
+应用通过 `jobs_mobile_db` 打包原生库，[链接配置](../../../../../cjpm.toml)从同一模块解析两种架构的符号。[本地库说明](../../../../../../JobsByHarmonyPackages/JobsMobileDB/README.md)
+
+开发版 `0.1.0-dev` 使用明文 [**SQLite**](https://www.sqlite.org/) 3.53.0，仅供模拟数据。已核对目录和双架构原生库链接，宿主编译及运行待验。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

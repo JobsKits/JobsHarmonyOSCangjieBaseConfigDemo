@@ -17,5 +17,7 @@
     "name": "entry",
     "srcPath": "./entry",
     "targets": [{ "name": "default", "applyToProducts": ["default"] }]
-  }]
+  },
+    { "name": "jobs_mobile_db", "srcPath": "./JobsByHarmonyPackages/JobsMobileDB" }
+  ]
 }

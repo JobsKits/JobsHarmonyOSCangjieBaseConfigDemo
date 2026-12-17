@@ -1,19 +1,20 @@
 # <span id="前言">HarmonyOS 仓颉 App 骨架资产盘点</span>
 
-2026-12-12 主题配色。entry/src/main/cangjie/shell_palette.cj 集中明暗语义色，入口按 themeMode 与系统 ColorMode 选择，页面沿用 pageColor、cardColor、foreground、muted 和 separator。已逐项核对 5 组色值、原访问方法与系统模式条件。本机缺少鸿蒙仓颉工具链，HAP 构建待验。
-
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 [toc]
 
 ---
 
-2026-12-02 按 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 及 iOS 模拟器可见首页、设置与代表性页面核对。本次新增九宫格和朋友圈后，仓颉有 19 个分组与 170 条导航路由，含 2 条已接入交互、4 条部分实现、6 条子目录、158 条待移植。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
+2026-12-12 主题配色。entry/src/main/cangjie/shell_palette.cj 集中明暗语义色，入口按 themeMode 与系统 ColorMode 选择，页面沿用 pageColor、cardColor、foreground、muted 和 separator。已逐项核对 5 组色值、原访问方法与系统模式条件。本机缺少鸿蒙仓颉工具链，HAP 构建待验。
+
+2026-12-02 按 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 及 iOS 模拟器可见首页、设置与代表性页面核对。2026-12-15 目录有 19 个分组与 171 条导航路由，含 2 条已接入交互、5 条部分实现、6 条子目录、158 条待移植。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
 
 ## 一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 资产 | 行为、默认值和生命周期 | 实现 |
 | --- | --- | --- |
+| 首页 → 数据库 → [**JobsMobileDB**](../entry/src/main/cangjie/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [mobile_database_lab.cj](../entry/src/main/cangjie/mobile_database_lab.cj) · [**仓颉外部函数接口**](https://docs.cangjie-lang.cn/docs/1.0.5/tools/source_zh_cn/cmd-tools/cjpm_manual.html) · [本地库](../JobsByHarmonyPackages/JobsMobileDB/README.md) · [验证记录](./JobsMobileDB/verification.json)。依赖安装、171 个路由和双架构原生链接检查通过。缺少仓颉编译器及构建插件，整包与运行待验。 |
 | 工程与安装 | 原生仓颉 Stage 入口加载 ArkUI。OHPM 的 `hooks.postInstall` 校验 CJPM 本地依赖、随包资源与生成目录的一致性 | [Ability](../entry/src/main/cangjie/main_ability.cj)、[安装钩子](../Scripts/postinstall.mjs) |
 | MacOS 仓颉构建 | 右键「从终端运行项目」和命令行共用构建入口。编译 SDK、目标 API 和 Hvigor 插件随所选工具链，最低运行系统为 API 24。默认按清单探测已装工具链和仓颉组件。缺件时从已核实的 SDL 镜像归档或获授权本地归档补齐，核对 SHA-256、组件清单、插件入口、编译器和宿主架构。新归档按宿主架构缓存，已校验的旧缓存可复用。 | [构建入口](../Scripts/build.zsh)、[配置说明](../README.md) |
 | 导航与首页目录 | 标志、主副标题、左侧抽屉入口及右侧功能菜单。菜单含搜索、全部展开／收缩和设置。首页为带序号、数量、状态、图标和分隔线的分组卡片。首组默认展开，分组展开状态属于当前会话。长按已登记的 Demo 可置顶，置顶和最近使用采用持久化存储。组顺序拖动待移植。 | [首页](../entry/src/main/cangjie/index.cj)、[路由模型](../entry/src/main/cangjie/catalog_model.cj) |
@@ -32,7 +33,7 @@
 - 「倒计时按钮」使用原生 `TextTimer`，默认 7 秒。支持开始、暂停、继续和重置。隐藏时暂停，退出路由时恢复初始值。
 - 「普通文本和富文本的融合数据类型」已接入纯文本输入及实时字符、词和行数统计，退出时清空。富文本处理待移植。
 - 「消息」下分一般站内信和进阶系统消息。一般路径保留导航，进入后展示 20 条本地范例及详情。进阶以原生大尺寸 Sheet 打开，本地组件提供列表／网格、可选 Cell 与复选标记构建器、滑动操作、可关闭的长按菜单、置顶与批量删除确认。默认列表、关闭后释放选区和样本改动。列表用 ArkUI 原生侧滑接口，网格用 API 22 触摸事件定向判断。删除确认左侧为红底白字删除，右侧取消。源码及安装钩子已核对，ArkUI 编译、触摸行为和图标读屏仍待实机或模拟器验证。[消息组件](../JobsByHarmonyPackages/jobsadvancedmessages/src/arkui/advanced_messages.cj)
-- 除已接入的 WebSocket 页面外，数据库、其它网络示例、其余控件与平台专有能力保留目录入口。待移植叶子显示现行状态。 [仓颉 Demo 页面](../entry/src/main/cangjie/index.cj)
+- 除已接入的 WebSocket 页面外，原有五个数据库入口、其它网络示例、其余控件与平台专有能力保留目录入口。待移植叶子显示现行状态。 [仓颉 Demo 页面](../entry/src/main/cangjie/index.cj)
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。两条目的地仍登记为待移植。目录生成和校验通过。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
 
@@ -61,6 +62,6 @@
 
 当前源码按首页 Section 整理。19 个原有分组的路由 ID、排序、初始值、偏好键和页面打开／退出方式沿用现有实现。具体 Demo 与跨组共享源码见[分组源码导航](<../entry/src/main/cangjie/Sections/README.md>)。
 
-各 Section 的目录数据与打包资源一致，安装后检查验证 170 项 Demo 条目、翻译与资源。改造生成链后，以同一数据重新生成的 Cangjie 目录源码与随包目录逐字节一致。HAP 编译和设备运行待验。
+各 Section 的目录数据与打包资源一致，安装后检查验证 171 项 Demo 条目、翻译与资源。改造生成链后，以同一数据重新生成的 Cangjie 目录源码与随包目录逐字节一致。HAP 编译和设备运行待验。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

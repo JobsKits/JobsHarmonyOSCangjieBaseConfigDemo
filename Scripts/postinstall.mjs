@@ -29,6 +29,10 @@ const catalog = await Promise.all(orderedSections.map(async id => {
   assert(Array.isArray(section.children) && section.children.length, `Empty Demo Section: ${id}`);
   return section;
 }));
+const databasePage = await readFile(new URL('entry/src/main/cangjie/mobile_database_lab.cj', root), 'utf8');
+for (const symbol of ['jmdb_demo_run', 'jmdb_demo_release']) {
+  assert(databasePage.includes('foreign func ' + symbol + '('), 'Missing native binding ' + symbol);
+}
 const localizations = await json(raw + 'catalog-localizations.json');
 const ids = new Set();
 function visit(items) {
@@ -41,9 +45,22 @@ function visit(items) {
   }
 }
 assert.equal(catalog.length, 19);
-assert.equal(catalog.flatMap(group => group.children).length, 145);
+assert.equal(catalog.flatMap(group => group.children).length, 146);
 visit(catalog);
-assert.equal(ids.size - catalog.length, 170);
+assert.equal(ids.size - catalog.length, 171);
+assert(catalog.find(group => group.id === 'database').children.some(item => item.id === 'JobsMobileDBDemo'));
+const mobile = await json('JobsByHarmonyPackages/JobsMobileDB/oh-package.json5');
+assert.equal(mobile.name, 'jobs_mobile_db');
+assert.equal((await json('entry/oh-package.json5')).dependencies.jobs_mobile_db,
+  'file:../JobsByHarmonyPackages/JobsMobileDB');
+for (const abi of ['arm64-v8a', 'x86_64']) {
+  assert(cjpm.includes('-L "../JobsByHarmonyPackages/JobsMobileDB/libs/' + abi + '" -l jmdb_demo'), 'Missing native link options for ' + abi);
+  const path = 'JobsByHarmonyPackages/JobsMobileDB/libs/' + abi + '/libjmdb_demo.so';
+  const so = await readFile(new URL(path, root));
+  assert(so.includes('jmdb_demo_run') && so.includes('jmdb_demo_release'), path);
+  assert.equal(so.subarray(0, 4).toString('hex'), '7f454c46', path);
+  assert.equal(so.readUInt16LE(18), abi === 'arm64-v8a' ? 183 : 62, path);
+}
 assert(localizations.some(({ language, values }) => language === 'en' && values.length > 0));
 for (const resource of ['jobs_logo.png', 'jobs_splash.jpg', 'websocket-chat.html', 'welcome_video.mp4', 'profile-video-preview.gif']) {
   assert((await stat(new URL(raw + resource, root))).size > 0, resource);
@@ -87,4 +104,4 @@ if (regenerating) {
   assert.deepEqual(await json(raw + 'catalog.json'), catalog, 'Update the packaged catalogs with node Scripts/postinstall.mjs --write-catalog');
   assert.equal(await readFile(generated, 'utf8'), source, 'Regenerate catalog_data.cj with node Scripts/postinstall.mjs --write-catalog');
 }
-console.log('HarmonyOS Cangjie postInstall verified its local packages, 170 Demo routes, translations and resources.');
+console.log('HarmonyOS Cangjie postInstall verified its local packages, 171 Demo routes, translations and resources.');

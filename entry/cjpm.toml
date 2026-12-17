@@ -27,13 +27,13 @@ debug = "-g -Won apilevel-check"
 release = "-O2 -s -Won apilevel-check"
 
 [target.aarch64-linux-ohos]
-compile-option = '-B "${DEVECO_CANGJIE_HOME}/build-tools/third_party/llvm/bin" -B "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/aarch64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/aarch64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/aarch64-linux-ohos" --sysroot "${DEVECO_OH_NATIVE_HOME}/sysroot"'
+compile-option = '-L "../JobsByHarmonyPackages/JobsMobileDB/libs/arm64-v8a" -l jmdb_demo -B "${DEVECO_CANGJIE_HOME}/build-tools/third_party/llvm/bin" -B "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/aarch64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/aarch64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/aarch64-linux-ohos" --sysroot "${DEVECO_OH_NATIVE_HOME}/sysroot"'
 
 [target.aarch64-linux-ohos.bin-dependencies]
 path-option = ["${AARCH64_LIBS}", "${AARCH64_MACRO_LIBS}", "${AARCH64_KIT_LIBS}"]
 
 [target.x86_64-linux-ohos]
-compile-option = '-B "${DEVECO_CANGJIE_HOME}/build-tools/third_party/llvm/bin" -B "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/x86_64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/x86_64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/x86_64-linux-ohos" --sysroot "${DEVECO_OH_NATIVE_HOME}/sysroot"'
+compile-option = '-L "../JobsByHarmonyPackages/JobsMobileDB/libs/x86_64" -l jmdb_demo -B "${DEVECO_CANGJIE_HOME}/build-tools/third_party/llvm/bin" -B "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/x86_64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/sysroot/usr/lib/x86_64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos" -L "${DEVECO_OH_NATIVE_HOME}/llvm/lib/x86_64-linux-ohos" --sysroot "${DEVECO_OH_NATIVE_HOME}/sysroot"'
 
 [target.x86_64-linux-ohos.bin-dependencies]
 path-option = ["${X86_64_OHOS_LIBS}", "${X86_64_OHOS_MACRO_LIBS}", "${X86_64_OHOS_KIT_LIBS}"]

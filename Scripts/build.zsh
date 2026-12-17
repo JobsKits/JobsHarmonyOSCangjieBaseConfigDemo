@@ -6,6 +6,16 @@ mirror='https://libsdl.org/harmonyos-devtools/'
 cangjie_plugin='build-tools/tools/hvigor/cangjie-build-support'
 links=''
 
+jobs_build_display_code() {
+  local shade=31
+  [[ "$1" != 0 ]] || shade=32
+  if [[ -t 2 && -z ${NO_COLOR+x} && ${TERM:-dumb} != dumb && ${PLAIN_OUTPUT:-0} != 1 && ${IS_SOURCETREE_RUNTIME:-0} != 1 ]]; then
+    printf '\033[1;%sm%s\033[0m' "$shade" "$1"
+  else
+    printf '%s' "$1"
+  fi
+}
+
 cleanup() {
   local module
   for module in hvigor hvigor-ohos-plugin cangjie-build-support; do
@@ -30,11 +40,11 @@ download_from_mirror() {
       22:408|22:429|22:5??|5:*|6:*|7:*|18:*|28:*|52:*|55:*|56:*) ;;
       130:*|143:*) return "$transfer_code" ;;
       *)
-        print -u2 -r -- "SDL 镜像请求停止（HTTP $response，curl 退出码 $transfer_code）。"
+        print -u2 -r -- "SDL 镜像请求停止（HTTP $response，curl 退出码 $(jobs_build_display_code "$transfer_code")）。"
         return 2
         ;;
     esac
-    print -u2 -r -- "SDL 镜像第 $attempt 次请求失败（HTTP $response，curl 退出码 $transfer_code），${delay} 秒后重试。按 Ctrl+C 可结束。"
+    print -u2 -r -- "SDL 镜像第 $attempt 次请求失败（HTTP $response，curl 退出码 $(jobs_build_display_code "$transfer_code")），${delay} 秒后重试。按 Ctrl+C 可结束。"
     sleep "$delay" || return $?
     attempt=$((attempt + 1))
     delay=$((delay < 15 ? delay * 2 : 30))
