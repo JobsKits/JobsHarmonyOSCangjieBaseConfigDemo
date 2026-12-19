@@ -2,7 +2,18 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、入口及状态](#jobs-toc-heading-1)
+- [二、Demo 移植边界](#jobs-toc-heading-2)
+- [三、验证记录](#jobs-toc-heading-3)
+- [九宫格与朋友圈](#media-grid-20261204)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -10,7 +21,7 @@
 
 2026-12-02 按 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 及 iOS 模拟器可见首页、设置与代表性页面核对。2026-12-15 目录有 19 个分组与 171 条导航路由，含 2 条已接入交互、5 条部分实现、6 条子目录、158 条待移植。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
 
-## 一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 资产 | 行为、默认值和生命周期 | 实现 |
 | --- | --- | --- |
@@ -28,7 +39,7 @@
 | WebSocket 双向通信 | 搜索「WebSocket」进入 `JobsWebSocketDemoVC`。可编辑指定服务器，默认 `ws://192.168.1.15:8765`，连接后收发纯文本。地址和消息只保留在本页，离开释放连接。使用仓颉 ArkUI 路由内装载随包 ArkWeb WebSocket 界面。 | [连接与页面](../entry/src/main/cangjie/lan_chat_page.cj) |
 | 自动巡检 | 从工程根运行原生 .command 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。已用设备命令替身验证执行链和产物，实际设备待验。 | [巡检入口](../Scripts/【MacOS】🧪设备巡检.command/README.md) |
 
-## 二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 「倒计时按钮」使用原生 `TextTimer`，默认 7 秒。支持开始、暂停、继续和重置。隐藏时暂停，退出路由时恢复初始值。
 - 「普通文本和富文本的融合数据类型」已接入纯文本输入及实时字符、词和行数统计，退出时清空。富文本处理待移植。
@@ -37,7 +48,7 @@
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。两条目的地仍登记为待移植。目录生成和校验通过。 [逐路由对照](<./HarmonyOS 路由对照表.md>)
 
-## 三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 验证项 | 证据范围 |
 | --- | --- |
